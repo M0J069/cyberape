@@ -1535,9 +1535,19 @@ int main(int argc, char** argv) {
     // at the capture, so a clip can open partway through it.
     const int wanderAt = getenv("SQUACHSIM_WANDERAT") ? atoi(getenv("SQUACHSIM_WANDERAT")) : -1;
     const int8_t wanderDir = getenv("SQUACHSIM_WANDER") && atoi(getenv("SQUACHSIM_WANDER")) < 0 ? -1 : 1;
+    // CYBERAPE_REACT=type[:frame[:rssi]]: fire a detection reaction on the
+    // mascot at that warm-up frame (default: 12 frames before the capture),
+    // so every detection type's pose and line can be screenshotted.
+    int reactType = -1, reactAt = frames > 12 ? frames - 12 : 0, reactRssi = -50;
+    if (const char* r = getenv("CYBERAPE_REACT")) sscanf(r, "%d:%d:%d", &reactType, &reactAt, &reactRssi);
     for (int i = 0; i < frames; i++) {
         const uint32_t tNow = now + (uint32_t)i * STEP_MS;
         if (i == wanderAt) { SimClock::nowMs = tNow; Squachy::wanderNow(wanderDir); }
+        if (i == reactAt && reactType >= 0) {
+            SimClock::nowMs = tNow;
+            Squachy::trigger(Squachy::Event::DETECTION, (DetectionType)reactType, 40, 1,
+                             (int8_t)reactRssi, Confidence::HIGH_CONF);
+        }
         if (i > 20) grabStep();
         if (!tick(tNow)) { usage(); return 2; }
         // After the frame, so the tap lands on something just drawn:
