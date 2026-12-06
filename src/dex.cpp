@@ -121,6 +121,21 @@ const Entry ENTRY[ENTRIES] = {
       "Hotel rooms. Rentals. Every other kitchen counter.",
       "It hears everything. I only hear radios. We are not the same.",
       "A speaker on a shelf. It waits for its own name." },
+    { DetectionType::BLESPAM, Rarity::RARE, "SPAM", "ATTACK", "BLUETOOTH",
+      "Somebody is spraying fake pairing pop-ups -- AirPods, Galaxy Buds, Fast Pair, Swift Pair -- each from a brand-new address, so phones and laptops nearby keep throwing up dialogs.",
+      "Conferences. Trains. Anywhere a Flipper gets bored.",
+      "Fake pop-ups. Real annoying. Nobody tap anything.",
+      "Hundreds of throwaway addresses, one prank." },
+    { DetectionType::BEACONFLOOD, Rarity::RARE, "FLOOD", "ATTACK", "WIFI",
+      "A flood of fake WiFi networks: dozens of new names appearing at once on one channel, or one radio cycling through name after name. Real networks don't do that.",
+      "Hacker meetups. Pranks. The odd shop demo.",
+      "Fifty networks just appeared out of nowhere. None of them are real.",
+      "Fake networks by the dozen, all from one spot." },
+    { DetectionType::JAMMING, Rarity::RARE, "JAM", "ATTACK", "2.4 GHZ",
+      "WiFi and Bluetooth traffic both collapsed at the same moment from a steady level. A jammer does exactly that -- but so, rarely, can a power cut or a big microwave, so this is a POSSIBLE jamming alert, not proof.",
+      "Car thefts. Break-ins. Anywhere someone wants cameras offline.",
+      "Everything went quiet at once. I don't like quiet.",
+      "Both radios dark together. Check your cameras." },
 };
 
 Record   s_rec[ENTRIES];

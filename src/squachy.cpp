@@ -177,7 +177,10 @@ static ReactPose reactPoseFor(DetectionType t) {
         case DetectionType::TILE:    return ReactPose::POCKET_PAT;  // pats down his suit for a stowaway tracker
         case DetectionType::DEAUTH:
         case DetectionType::EVILTWIN:return ReactPose::CHEST_BEAT;  // an attack: full silverback
-        case DetectionType::HACKER:  return ReactPose::POINT_OUT;   // "I see you"
+        case DetectionType::HACKER:
+        case DetectionType::BLESPAM: return ReactPose::POINT_OUT;   // "I see you"
+        case DetectionType::BEACONFLOOD:
+        case DetectionType::JAMMING: return ReactPose::CHEST_BEAT;  // an attack on the airwaves
         case DetectionType::IBEACON:
         case DetectionType::LISTENER:return ReactPose::LOOK_AROUND;
         default:                     return ReactPose::STARTLED;
@@ -563,6 +566,12 @@ static const DetLines DET_LINES[] = {
        "My alert tripped. Eyes open.", "That's one you asked me to find!" }},                     // MINE
     {{ "Smart speaker. It's listening.", "A mic in the room. Whisper.",
        "Listening device nearby. Shh.", "Speaker with ears. Mind the gossip." }},                 // LISTENER
+    {{ "BLE SPAM! Fake pop-ups. Tap NOTHING.", "Someone's spraying pairing spam. Busted.",
+       "Pop-up spam! Those aren't real AirPods.", "Bluetooth prankster in range. I see you." }},       // BLESPAM
+    {{ "BEACON FLOOD! Fake WiFi everywhere!", "Fifty networks out of nowhere. All fake.",
+       "Fake WiFi flood. Join NOTHING.", "Somebody's spamming networks. Not on my ship!" }},       // BEACONFLOOD
+    {{ "POSSIBLE JAMMING! WiFi AND Bluetooth went dark!", "Airwaves just died. Check the cameras!",
+       "Both radios silent at once. Jammer?!", "Everything went quiet. Too quiet. JAMMER?" }},      // JAMMING
 };
 static const uint8_t DET_LINES_N = sizeof(DET_LINES) / sizeof(DET_LINES[0]);
 

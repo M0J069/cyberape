@@ -3275,6 +3275,10 @@ static uint16_t counterCount(const DetectionEngine& eng, DetectionType t) {
     // columns and read as two problems.
     if (t == DetectionType::HACKER) {
         n += eng.countByType(DetectionType::EVILTWIN);
+        // CyberApe's attack detections are things hacker kit DOES, too.
+        n += eng.countByType(DetectionType::BLESPAM)
+           + eng.countByType(DetectionType::BEACONFLOOD)
+           + eng.countByType(DetectionType::JAMMING);
     }
     return n;
 }
@@ -3371,7 +3375,8 @@ bool uiClearColumnHolds(DetectionType column, DetectionType d) {
             return d == DetectionType::GOOGLE_TAG || d == DetectionType::TILE || d == DetectionType::SAMSUNG_TAG ||
                    (d == DetectionType::IBEACON && beaconFolded());
         case DetectionType::CAMERA: return d == DetectionType::RING || d == DetectionType::LISTENER;
-        case DetectionType::HACKER: return d == DetectionType::EVILTWIN;
+        case DetectionType::HACKER: return d == DetectionType::EVILTWIN || d == DetectionType::BLESPAM ||
+                                           d == DetectionType::BEACONFLOOD || d == DetectionType::JAMMING;
         default:                    return false;
     }
 }

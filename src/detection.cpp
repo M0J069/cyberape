@@ -430,6 +430,22 @@ static void wardriveAdFields(const uint8_t* p, size_t n, char* name /* [33] */, 
 #endif
 
 #if SQW_BLE
+// CyberApe: pairing-popup spam. note() runs on the Bluetooth task; the
+// result is handed to loop() through these, and loop() raises the alert.
+static AttackWatch::BleSpamWatch s_bleSpam;
+static volatile bool    s_bleSpamPending = false;
+static volatile uint8_t s_bleSpamKind = 0;
+static volatile int8_t  s_bleSpamRssi = 0;
+static uint8_t          s_bleSpamMac[6] = {0};
+static void noteBlePopup(const uint8_t* mac, AttackWatch::PopupKind k, int8_t rssi) {
+    if (s_bleSpam.note(mac, k, millis())) {
+        memcpy(s_bleSpamMac, mac, 6);
+        s_bleSpamKind = (uint8_t)k;
+        s_bleSpamRssi = rssi;
+        s_bleSpamPending = true;
+    }
+}
+
 class BleScanCallbacks : public NimBLEScanCallbacks {
     // First sight of every advert, before any reply. The counts live here
     // and not in onResult: in an active scan a device that never answers
@@ -525,6 +541,13 @@ class BleScanCallbacks : public NimBLEScanCallbacks {
         uint8_t printed[6];
         for (int i = 0; i < 6; i++) printed[i] = mac[5 - i];
         mac = printed;
+        // CyberApe: every advert is checked for a pairing-popup payload,
+        // whatever the signature tables make of it below.
+        {
+            const std::vector<uint8_t>& pl = adv->getPayload();
+            const AttackWatch::PopupKind pk = AttackWatch::classifyPopup(pl.data(), pl.size());
+            if (pk != AttackWatch::PopupKind::NONE) noteBlePopup(mac, pk, (int8_t)adv->getRSSI());
+        }
 #if defined(TWATCH_S3)
         // Wardriving: every device, not just the ones worth an alert. The
         // name and the company ID are only asked for while it is on -- both
@@ -1822,6 +1845,7 @@ void DetectionEngine::loop() {
         processWiFiQ();
         processDeauthQ();
     }
+    processAttackWatch();
     expireStale();
     // A flood too fast for its fakes to go stale: more new addresses of one
     // type in a minute than a crowd makes. Counted on the host task in
@@ -2140,6 +2164,91 @@ void DetectionEngine::processDeauthQ() {
                 return;
             }
             pushLog(d);
+        }
+    }
+}
+
+// CyberApe: one row per attack source, like the deauth flood's -- a second
+// burst lands on the first one's row and alerts again rather than filling
+// the LOG with copies. A cooldown per type keeps a long attack to one alert
+// a minute.
+void DetectionEngine::pushAttack(DetectionType t, const uint8_t* mac, int8_t rssi, uint8_t channel,
+                                 const char* vendor, const char* name, uint16_t hits) {
+    const uint8_t slotIdx = t == DetectionType::BLESPAM ? 0 : t == DetectionType::BEACONFLOOD ? 1 : 2;
+    const uint32_t now = millis();
+    if (_attackLastFire[slotIdx] && now - _attackLastFire[slotIdx] < 60000u) return;
+    _attackLastFire[slotIdx] = now | 1u;
+    LogLock lock;
+    for (uint8_t i = 0; i < _logCount; i++) {
+        const uint8_t slot = (_logHead + LOG_CAP - 1 - i) % LOG_CAP;
+        Detection& row = _log[slot];
+        if (row.type != t || memcmp(row.mac, mac, 6) != 0) continue;
+        row.prevRssi  = row.rssi;
+        row.rssi      = rssi;
+        row.channel   = channel;
+        row.hits      = hits;
+        row.lastSeen  = now;
+        row.firstSeen = now;
+        row.restored  = 0;
+        if (name) { strncpy(row.name, name, sizeof(row.name) - 1); row.name[sizeof(row.name) - 1] = 0; }
+        if (!row.active) { row.active = true; _typeCounts[(uint8_t)t]++; }
+        _latest = &row;
+        _latestNew = false;
+        _latestSeq = _latestSeq + 1;
+        queueBlackBox(row, true);
+        return;
+    }
+    Detection d;
+    memset(&d, 0, sizeof(d));
+    memcpy(d.mac, mac, 6);
+    d.rssi = rssi; d.channel = channel; d.type = t;
+    d.conf = confidenceFor(t);
+    d.vendor = vendor;
+    if (name) { strncpy(d.name, name, sizeof(d.name) - 1); d.name[sizeof(d.name) - 1] = 0; }
+    d.firstSeen = d.lastSeen = now;
+    d.hits = hits; d.active = true;
+    pushLog(d);
+}
+
+void DetectionEngine::processAttackWatch() {
+    const uint32_t now = millis();
+    // Bluetooth pop-up spam, raised by the Bluetooth task (see noteBlePopup).
+    if (s_bleSpamPending) {
+        s_bleSpamPending = false;
+        if (Settings::typeEnabled(DetectionType::BLESPAM)) {
+            uint8_t mac[6];
+            memcpy(mac, s_bleSpamMac, 6);
+            static const uint8_t SPAM_MAC[6] = { 0x02, 0x43, 0x41, 0x53, 0x50, 0x4D };   // "CASPM": one row
+            char nm[20];
+            snprintf(nm, sizeof nm, "%u fake addrs", (unsigned)s_bleSpam.floodAddrs);
+            pushAttack(DetectionType::BLESPAM, SPAM_MAC, s_bleSpamRssi, 0,
+                       AttackWatch::popupKindName((AttackWatch::PopupKind)s_bleSpamKind), nm,
+                       s_bleSpam.floodAddrs);
+        }
+    }
+    // POSSIBLE JAMMING: both radios' raw counts, judged once a second. Only
+    // while both are genuinely listening -- a raw scan, HUMAN SENSING, or the
+    // Bluetooth scan being restarted all pause it, and it settles afresh.
+    bool promisc = false;
+    esp_wifi_get_promiscuous(&promisc);
+    NimBLEScan* sc = NimBLEDevice::isInitialized() ? NimBLEDevice::getScan() : nullptr;
+    const bool live = promisc && !g_sniffMuted && g_rawMode == RawScanMode::NONE && sc && sc->isScanning();
+    const AttackWatch::JamWatch::Event ev = _jam.tick(now, wifiFramesSeen(), advertsSeen(), live);
+    static const uint8_t JAM_MAC[6] = { 0x02, 0x43, 0x41, 0x4A, 0x41, 0x4D };   // "CAJAM"
+    if (ev == AttackWatch::JamWatch::Event::JAM_START) {
+        Serial.printf("[jam] POSSIBLE JAMMING: wifi %u/s -> ~0, ble %u/s -> ~0 (base %.0f / %.0f)\n",
+                      (unsigned)_jam.preWifi, (unsigned)_jam.preBle, (double)_jam.baseWifi, (double)_jam.baseBle);
+        if (Settings::typeEnabled(DetectionType::JAMMING))
+            pushAttack(DetectionType::JAMMING, JAM_MAC, 0, 0, "2.4 GHz", "WiFi+BLE dark", _jam.preWifi);
+    } else if (ev == AttackWatch::JamWatch::Event::JAM_END) {
+        Serial.println("[jam] traffic back");
+        LogLock lock;
+        for (uint8_t i = 0; i < _logCount; i++) {
+            Detection& row = _log[(_logHead + LOG_CAP - 1 - i) % LOG_CAP];
+            if (row.type == DetectionType::JAMMING && memcmp(row.mac, JAM_MAC, 6) == 0) {
+                strncpy(row.name, "ended", sizeof(row.name) - 1);
+                break;
+            }
         }
     }
 }
@@ -2803,6 +2912,20 @@ void DetectionEngine::processWiFiQ() {
         // Every beacon tells the places tracker what networks are about (its
         // SSID names the network; a pwnagotchi's or a drone's is not one).
         if (e.ssid[0] && !e.pwnagotchi && !e.drone) Places::noteBssid(e.mac, e.rssi, e.ssid, millis());
+        // CyberApe: every named beacon feeds the beacon-flood watch.
+        if (e.ssid[0] && !e.pwnagotchi && !e.drone) {
+            uint32_t sh = 2166136261u;
+            for (const char* c = (const char*)e.ssid; *c; c++) { sh ^= (uint8_t)*c; sh *= 16777619u; }
+            const uint32_t nowB = millis();
+            if (_beaconFlood.note(e.mac, sh | 1u, e.channel, nowB) && Settings::typeEnabled(DetectionType::BEACONFLOOD)) {
+                char nm[20];
+                if (_beaconFlood.byNames) snprintf(nm, sizeof nm, "1 radio, %u names", (unsigned)_beaconFlood.count);
+                else                      snprintf(nm, sizeof nm, "%u fake nets ch%u", (unsigned)_beaconFlood.count, (unsigned)_beaconFlood.channel);
+                static const uint8_t FLOOD_MAC[6] = { 0x02, 0x43, 0x41, 0x42, 0x46, 0x4C };   // "CABFL": one row for floods
+                pushAttack(DetectionType::BEACONFLOOD, _beaconFlood.byNames ? e.mac : FLOOD_MAC, e.rssi,
+                           _beaconFlood.channel, "Beacon flood", nm, _beaconFlood.count);
+            }
+        }
         // Every captured frame feeds the spectrum-waterfall's channel
         // activity level, whether or not it ends up matching anything
         // below — this is meant to reflect real ambient RF traffic,

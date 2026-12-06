@@ -45,6 +45,12 @@ static const CardType CARD_TYPES[] = {
     { "A WiFi name you watch for.", "MATCHES ONE OF MY ALERTS", "Anyone can name a network this. Check where it is.", 0xB37F, 0xDEDF },
     // LISTENER
     { "A smart speaker with mics.", "A SMART-SPEAKER RADIO", "In a rental? Ask the host about it, or unplug it.", 0xB37F, 0xFB75 },
+    // BLESPAM
+    { "Fake pairing pop-ups.", "20+ NEW ADDRESSES IN 10 S", "Dismiss the pop-ups. Don't pair with anything.", 0xFA4A, 0xFB75 },
+    // BEACONFLOOD
+    { "Dozens of fake networks.", "A BURST ON ONE CHANNEL", "None of them are real. Don't join any.", 0xFA4A, 0x06DF },
+    // JAMMING
+    { "WiFi and Bluetooth went dark.", "BOTH RADIOS DROPPED AT ONCE", "Check your cameras and alarm are online.", 0xFA4A, 0xFFF5 },
 };
 
 static const CardPage CARD_PAGES[] = {

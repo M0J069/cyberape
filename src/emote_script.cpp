@@ -381,6 +381,9 @@ const char* spokenName(uint8_t t) {
         case DetectionType::LORAWAN:     return "LORAWAN";
         case DetectionType::MINE:        return "MY ALERT";
         case DetectionType::LISTENER:    return "SPEAKER";
+        case DetectionType::BLESPAM:     return "BLE SPAM";
+        case DetectionType::BEACONFLOOD: return "FAKE WIFI";
+        case DetectionType::JAMMING:     return "JAMMING";
         default:                         return nullptr;
     }
 }

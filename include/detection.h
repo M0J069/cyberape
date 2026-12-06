@@ -8,6 +8,7 @@
 #include "sd_log.h"
 #include "remote_id.h"
 #include "spam_watch.h"
+#include "attack_watch.h"
 #include <Preferences.h>
 #include <cstring>   // memcmp, for the inline isWatched()/isHunted() below
 
@@ -876,6 +877,13 @@ private:
     void pushLog(const Detection& d);
     void processWiFiQ();
     void processDeauthQ();
+    // CyberApe: the verifiable attack detectors (include/attack_watch.h).
+    void processAttackWatch();
+    void pushAttack(DetectionType t, const uint8_t* mac, int8_t rssi, uint8_t channel,
+                    const char* vendor, const char* name, uint16_t hits);
+    AttackWatch::BeaconFloodWatch _beaconFlood;
+    AttackWatch::JamWatch         _jam;
+    uint32_t                      _attackLastFire[3] = {0, 0, 0};
     void expireStale();
     void resumeAgeing();     // give active rows back the time the radios were away
     void hopChannel();

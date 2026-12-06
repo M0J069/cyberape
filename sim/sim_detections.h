@@ -129,6 +129,10 @@ inline const SimDetectionProfile kSimProfiles[] = {
     // LISTENER -- a Sonos on the room's WiFi, and a HomePod that heard "Hey Siri".
     { DetectionType::LISTENER,    {0x34, 0x7E, 0x5C}, "Sonos",       "",               -58, true,  "Sonos speaker" },
     { DetectionType::LISTENER,    {0x02, 0x00, 0x4C}, "HomePod",     "",               -63, false, "HomePod" },
+    // CyberApe attacks (include/attack_watch.h).
+    { DetectionType::BLESPAM,     {0x02, 0x43, 0x41}, "Apple popups", "24 fake addrs",  -55, false, "BLE pop-up spam" },
+    { DetectionType::BEACONFLOOD, {0x02, 0x43, 0x41}, "Beacon flood", "38 fake nets ch6", -60, true, "Beacon flood" },
+    { DetectionType::JAMMING,     {0x02, 0x43, 0x41}, "2.4 GHz",     "WiFi+BLE dark",  0,   true,  "Possible jamming" },
 };
 inline const size_t kSimProfileCount = sizeof(kSimProfiles) / sizeof(kSimProfiles[0]);
 

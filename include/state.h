@@ -53,7 +53,11 @@ enum class DetectionType : uint8_t {
     // saved in LOG rows and IGNORE lists since v1.49.0, so it keeps 19, and the
     // lists that walk the catalogue use catalogueAt() below to skip MINE.
     LISTENER = 20,
-    COUNT   = 21
+    // CyberApe: verifiable attacks (include/attack_watch.h).
+    BLESPAM     = 21,  // pairing-popup spam from throwaway Bluetooth addresses
+    BEACONFLOOD = 22,  // a flood of fake WiFi networks
+    JAMMING     = 23,  // POSSIBLE jamming: WiFi and Bluetooth both went dark at once
+    COUNT   = 24
 };
 
 inline const char* detectionTypeName(DetectionType t) {
@@ -78,6 +82,9 @@ inline const char* detectionTypeName(DetectionType t) {
         case DetectionType::LORAWAN:     return "LORAWAN";
         case DetectionType::MINE:        return "MY ALERT";
         case DetectionType::LISTENER:    return "LISTENER";
+        case DetectionType::BLESPAM:     return "BLE SPAM";
+        case DetectionType::BEACONFLOOD: return "BEACON FLOOD";
+        case DetectionType::JAMMING:     return "JAMMING";
         default:                         return "UNKNOWN";
     }
 }

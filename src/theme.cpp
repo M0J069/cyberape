@@ -153,6 +153,9 @@ uint16_t colorFor(DetectionType t) {
         // to a radio, which is the same colour of problem as a deauth
         // flood or a rogue AP -- and often literally the box producing one.
         case DetectionType::HACKER:
+        case DetectionType::BLESPAM:
+        case DetectionType::BEACONFLOOD:
+        case DetectionType::JAMMING:
             return RED;
         // Infrastructure, and said so: a utility's meter network is not
         // watching anybody and is not attacking anything. It gets the colour

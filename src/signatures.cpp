@@ -916,6 +916,13 @@ Confidence confidenceFor(DetectionType t) {
         // block is set HIGH where it is matched.
         case DetectionType::LISTENER:
             return Confidence::MED_CONF;
+        // Verifiable from the frames themselves (include/attack_watch.h).
+        case DetectionType::BLESPAM:
+        case DetectionType::BEACONFLOOD:
+            return Confidence::HIGH_CONF;
+        // Possible, never certain: a power cut also silences both radios.
+        case DetectionType::JAMMING:
+            return Confidence::LOW_CONF;
         default:
             return Confidence::LOW_CONF;
     }

@@ -43,6 +43,9 @@ static const char* targetLabel(DetectionType t) {
         case DetectionType::LORAWAN:     return "LORAWAN NETWORK";
         case DetectionType::MINE:        return "MY ALERT";
         case DetectionType::LISTENER:    return "SMART SPEAKER";
+        case DetectionType::BLESPAM:     return "BLUETOOTH SPAM";
+        case DetectionType::BEACONFLOOD: return "BEACON FLOOD";
+        case DetectionType::JAMMING:     return "POSSIBLE JAMMING";
         // A device opened from SCAN's list, which the scan does not classify.
         case DetectionType::UNKNOWN:     return "DEVICE";
         default:                     return "UNKNOWN";
@@ -65,6 +68,9 @@ static const char* shortLabel(DetectionType t) {
         case DetectionType::HACKER:      return "HACKER";
         case DetectionType::LORAWAN:     return "LORAWAN";
         case DetectionType::LISTENER:    return "SPEAKER";
+        case DetectionType::BLESPAM:     return "BLE SPAM";
+        case DetectionType::BEACONFLOOD: return "FAKE WIFI";
+        case DetectionType::JAMMING:     return "JAMMING?";
         default: return targetLabel(t);
     }
 }

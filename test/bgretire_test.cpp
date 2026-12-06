@@ -84,6 +84,9 @@ int main() {
     for (uint8_t v = 0; v < Settings::BACKGROUND_COUNT; v++) {
         if (v == (uint8_t)Background::TUNNEL) continue;
         if (v == (uint8_t)Background::BLACK)  continue;   // gated on boring mode
+        // CyberApe retires every background but its space set; those are
+        // moved to STARFIELD on load, which is the point.
+        if (!Settings::backgroundSelectable((Background)v)) continue;
         Preferences p;
         p.begin("settings", false);
         p.putUChar("bg", v);

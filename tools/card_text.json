@@ -20,7 +20,10 @@
     { "key": "HACKER", "label": "Hacking tools", "kind": ["#33ff99", "#00c8ff"], "head": "A wireless hacking tool.", "why": "A KNOWN TOOL NAME OR ADDRESS", "tip": "Usually a hobbyist. Watch for odd popups or WiFi drops." },
     { "key": "LORAWAN", "label": "LoRaWAN", "kind": ["#00c8a0", "#33ff99"], "head": "A long-range sensor network.", "why": "A LORAWAN NETWORK PREFIX", "tip": "Meters and sensors report over it. Nothing to do." },
     { "key": "MINE", "label": "My alerts", "kind": ["#b56dff", "#dedbff"], "head": "A WiFi name you watch for.", "why": "MATCHES ONE OF MY ALERTS", "tip": "Anyone can name a network this. Check where it is." },
-    { "key": "LISTENER", "label": "Smart speakers", "kind": ["#b56dff", "#ff71ce"], "head": "A smart speaker with mics.", "why": "A SMART-SPEAKER RADIO", "tip": "In a rental? Ask the host about it, or unplug it." }
+    { "key": "LISTENER", "label": "Smart speakers", "kind": ["#b56dff", "#ff71ce"], "head": "A smart speaker with mics.", "why": "A SMART-SPEAKER RADIO", "tip": "In a rental? Ask the host about it, or unplug it." },
+    { "key": "BLESPAM", "label": "Bluetooth spam", "kind": ["#ff3b3b", "#ff71ce"], "head": "Fake pairing pop-ups.", "why": "20+ NEW ADDRESSES IN 10 S", "tip": "Dismiss the pop-ups. Don't pair with anything." },
+    { "key": "BEACONFLOOD", "label": "Beacon flood", "kind": ["#ff3b3b", "#01cdfe"], "head": "Dozens of fake networks.", "why": "A BURST ON ONE CHANNEL", "tip": "None of them are real. Don't join any." },
+    { "key": "JAMMING", "label": "Possible jamming", "kind": ["#ff3b3b", "#fffb96"], "head": "WiFi and Bluetooth went dark.", "why": "BOTH RADIOS DROPPED AT ONCE", "tip": "Check your cameras and alarm are online." }
   ],
   "devices": [
     { "type": "HACKER", "title": "FLIPPER ZERO", "head": "A Flipper Zero.", "why": "ITS OWN BLUETOOTH NAME", "tip": "Phone popping up fake pairing alerts? This may be why." },

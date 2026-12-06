@@ -52,6 +52,12 @@ static const char* const EXPLAIN_TEXT[] = {
     "A WiFi network whose name matches one of YOUR patterns, from Settings > MY ALERTS. Nothing in the built-in tables says what it is: you told the board to watch for this name, and here it is. The label on the alert is the one you gave the pattern. Network names are chosen by whoever runs the router, so anyone can name theirs to match.",
     // LISTENER
     "A smart speaker with microphones, the kind that waits all day for its wake word. Sonos speakers are known by their maker's addresses and Bluetooth ID; some older and smaller Sonos models have no microphone, so a Sonos match means a mic is likely, not certain. A HomePod is known only when someone nearby talks to Siri, and then it is certain. An Echo or a Google speaker looks like every other Amazon or Google device, so it shows only while it is being set up. Ships switched OFF: turn it on in DETECTION FILTER for a hotel or rental check.",
+    // BLESPAM
+    "Bluetooth pop-up spam. Something nearby is sending the adverts that make phones and laptops show a pairing dialog -- Apple's AirPods pop-up, Samsung's Buds and Watch setup, Google Fast Pair, Windows Swift Pair -- from a brand-new address every fraction of a second. Real earbuds keep one address for minutes; twenty fresh ones in ten seconds is a spam tool such as a Flipper Zero or an ESP32. Dismiss the pop-ups and don't pair with anything you didn't reach for.",
+    // BEACONFLOOD
+    "A WiFi beacon flood: fake networks by the dozen. Either more than twenty-five networks this device had never heard appeared within ten seconds, nearly all on one channel -- real networks spread out over channels 1, 6 and 11 -- or a single radio kept changing its network name. Both are what beacon-spam tools do. None of those networks are real; don't join any of them.",
+    // JAMMING
+    "POSSIBLE JAMMING. After five minutes of steady traffic, WiFi frames AND Bluetooth adverts both fell below a tenth of normal within the same second, and stayed down. A jammer does exactly that, and it is how thieves take cameras and alarms offline. It is not proof: a power cut that drops every router and phone nearby looks the same. Check that your cameras and alarm are still online. The alert clears when traffic comes back.",
 };
 static const uint8_t EXPLAIN_TEXT_N = sizeof(EXPLAIN_TEXT) / sizeof(EXPLAIN_TEXT[0]);
 

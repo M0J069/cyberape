@@ -1179,6 +1179,9 @@ void drawTypeIcon(TFT_eSPI& t, DetectionType type, int cx, int cy, int s) {
     case DetectionType::LORAWAN: icoLorawan(t, cx, cy, s); break;
     case DetectionType::MINE: icoMine(t, cx, cy, s); break;
     case DetectionType::LISTENER: icoListener(t, cx, cy, s); break;
+    case DetectionType::BLESPAM: icoHacker(t, cx, cy, s); break;
+    case DetectionType::BEACONFLOOD: icoEviltwin(t, cx, cy, s); break;
+    case DetectionType::JAMMING: icoDeauth(t, cx, cy, s); break;
     default:
         t.drawCircle(cx,cy,s,ICO_METAL);
         t.drawCircle(cx,cy,s-1,ICO_METAL);
