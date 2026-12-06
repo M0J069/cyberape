@@ -118,7 +118,7 @@ static void apeTuft(const ApeCtx& a, float x, float y, float nx, float ny, float
 
 // Two-bone arm: shoulder (sx,sy) to fist (fx,fy), elbow bent outward (side).
 static void apeArmSolve(float sx, float sy, float fx, float fy, float side,
-                        float& ex, float& ey) {
+                        float& ex, float& ey, bool down = false) {
     const float LU = 15.0f, LF = 15.0f;
     float dx = fx - sx, dy = fy - sy;
     float d = sqrtf(dx * dx + dy * dy);
@@ -129,15 +129,15 @@ static void apeArmSolve(float sx, float sy, float fx, float fy, float side,
     const float ux = dx / d, uy = dy / d;
     // Perpendicular; pick the one that points away from the body (side).
     float px = -uy, py = ux;
-    if (px * side < 0) { px = -px; py = -py; }
+    if (down ? (py < 0) : (px * side < 0)) { px = -px; py = -py; }
     ex = sx + ux * aa + px * h;
     ey = sy + uy * aa + py * h;
 }
 
-static void apeArm(const ApeCtx& a, float side, float sx, float sy, float fx, float fy) {
+static void apeArm(const ApeCtx& a, float side, float sx, float sy, float fx, float fy, bool down = false) {
     using namespace ApeArt;
     float ex, ey;
-    apeArmSolve(sx, sy, fx, fy, side, ex, ey);
+    apeArmSolve(sx, sy, fx, fy, side, ex, ey, down);
     // Outline pass, then fill, then a lit edge.
     apeCapsule(a, sx, sy, ex, ey, 7.0f, 5.2f, OUTI, 1.5f);
     apeCapsule(a, ex, ey, fx, fy, 5.6f, 6.6f, OUTI, 1.5f);
@@ -310,12 +310,12 @@ static void drawApe(TFT_eSPI& t, int cx, int hy, uint32_t now, Mood m, float sca
                 lfx = -30 + shake; lfy = -2; rfx = 30 + shake; rfy = -2; break;
             case ReactPose::COVER_FACE:
                 lfx = 6; lfy = 12; rfx = -6; rfy = 13; lFront = rFront = true; break;
-            case ReactPose::POINT_SHADES:      // META: two fingers to his own eyes
-                rfx = 7; rfy = 13; rFront = true; face = ApeFace::SQUINT; break;
-            case ReactPose::DISGUST:
-                rfx = 1; rfy = 22; rFront = true; face = ApeFace::DISGUST; break;
-            case ReactPose::LOOK_UP:           // shading his eyes, scanning the sky
-                rfx = 9; rfy = 6; rFront = true; lookY = -1.0f; break;
+            case ReactPose::POINT_SHADES:      // META: knuckles to his temple, "I see you"
+                rfx = 18; rfy = 9; rFront = true; face = ApeFace::SQUINT; break;
+            case ReactPose::DISGUST:           // fist under his nose, mouth only
+                rfx = 2; rfy = 27; rFront = true; face = ApeFace::DISGUST; break;
+            case ReactPose::LOOK_UP:           // hand flat over his brow, scanning the sky
+                rfx = 7; rfy = -2; rFront = true; lookY = -1.0f; break;
             case ReactPose::LOOK_AROUND:
                 lfx = -21; lfy = 47; rfx = 21; rfy = 47;
                 lookX = sinf((float)(now % 900) / 900.0f * 6.2831853f) * 1.1f; break;
@@ -448,8 +448,11 @@ static void drawApe(TFT_eSPI& t, int cx, int hy, uint32_t now, Mood m, float sca
     a = body;
 
     // ---- arms in front of the face (over the glass, as if on it) ----
-    if (lFront) apeArm(a, -1, -24.0f, 30.0f, lfx, lfy);
-    if (rFront) apeArm(a, 1, 24.0f, 30.0f, rfx, rfy);
+    // Elbows drop for these, so the forearm comes up from below rather
+    // than sweeping across his eyes. COVER_FACE crosses on purpose.
+    const bool dn = !(shocked && pose == ReactPose::COVER_FACE);
+    if (lFront) apeArm(a, -1, -24.0f, 30.0f, lfx, lfy, dn);
+    if (rFront) apeArm(a, 1, 24.0f, 30.0f, rfx, rfy, dn);
 
     // What the rest of the screen reads about where he is.
     if (!s_cameo) s_lastCrownY = (int)crownY;

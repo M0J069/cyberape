@@ -1881,7 +1881,12 @@ struct State {
 // field has nothing in flight, so it is cleared with it. Defined below.
 static void bigEyesForget();
 
+} // namespace Theme (paused for the space scene)
+#include "space_bg.inc"
+namespace Theme {
 void drawStarfield(TFT_eSPI& t, uint32_t now, int yStart, int yEnd) {
+    // CyberApe: the space scene replaces the warp tunnel.
+    SpaceBg::draw(t, now, yStart, yEnd); return;
     bgst_stars::State& bgS = bgState<bgst_stars::State>(BGS_STARS);
     const int w     = t.width();
     const int bandH = yEnd - yStart;
