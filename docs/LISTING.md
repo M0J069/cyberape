@@ -37,7 +37,9 @@ GOOD TO KNOW
 • Covers 2.4 GHz WiFi and Bluetooth. It does not cover 5 GHz WiFi, cellular or GPS.
 • Jamming alerts are "possible": a power outage looks the same.
 • Some camera matches are by chip maker and can be ordinary gadgets. Each alert shows its confidence (HIGH / MED / LOW).
-• Includes: [board, case?, USB cable?]   Price: [$__]
+• Includes: CYD board, case and USB cable, flashed and ready to go.
+
+PRICE: $60
 
 CREDITS & SOURCE CODE
 CyberApe is built on SquachWatch-CYD, the open-source surveillance detector by
