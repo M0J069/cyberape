@@ -38,11 +38,14 @@ namespace Theme {
     // talkingsasquach.com drawSquachy() palette (not the neon set
     // above). Deliberately NOT part of the swappable palette — he
     // should look like Squachy no matter which UI theme is active.
-    constexpr uint16_t FUR_DARK     = 0x38C0;  // #3d1800 shadow only
-    constexpr uint16_t FUR_MAIN     = 0x5941;  // #5a2808 body/head fill
-    constexpr uint16_t FUR_LIGHT    = 0x9326;  // #965a32 highlight/outline
-    constexpr uint16_t SKIN_TAN     = 0xF60F;  // #f4c07a face patch
-    constexpr uint16_t SKIN_DARK    = 0xCB88;  // #c87040 ear inner
+    // CyberApe gorilla palette
+    constexpr uint16_t FUR_DARK     = 0x1082;  // #101014 shadow only
+    constexpr uint16_t FUR_MAIN     = 0x2125;  // #26262e black fur
+    constexpr uint16_t FUR_LIGHT    = 0x8C73;  // #8c8c9c silverback highlight/outline
+    constexpr uint16_t SKIN_TAN     = 0x4A0A;  // #4a4250 leathery face mask
+    constexpr uint16_t SKIN_DARK    = 0x3988;  // #3a3240 ear inner
+    constexpr uint16_t APE_MUZZLE   = 0x6B2E;  // #6e6470 muzzle
+    constexpr uint16_t APE_BROW     = 0x18C3;  // #1c1820 brow ridge / nostrils
 
     // Windows 95/98 system chrome.
     //

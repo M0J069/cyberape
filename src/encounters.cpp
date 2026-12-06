@@ -153,6 +153,7 @@ void begin() {
     if (!s_prefs.begin("enc", false)) return;
     s_level  = s_prefs.getUChar("lvl", 2);
     if (s_level > 3) s_level = 2;
+    s_level = 0;   // CyberApe: no dice/encounters game
     s_misses = (uint16_t)s_prefs.getUInt("miss", 0);
     s_photos = (uint16_t)s_prefs.getUInt("photo", 0);
     // No key yet is a board that has just been updated: its first one waits.

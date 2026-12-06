@@ -600,8 +600,9 @@ void load() {
     // the splash into the same sunset instead of switching to something
     // else the moment onboarding ends. Only affects installs with no
     // saved value; anyone who has ever picked a background keeps theirs.
-    s_background = (Background)s_prefs.getUChar("bg", (uint8_t)Background::SYNTHWAVE);
-    if ((uint8_t)s_background >= BACKGROUND_COUNT) s_background = Background::DIGITAL;
+    s_background = (Background)s_prefs.getUChar("bg", (uint8_t)Background::STARFIELD);
+    if ((uint8_t)s_background >= BACKGROUND_COUNT || !backgroundSelectable(s_background))
+        s_background = Background::STARFIELD;
     s_inverted   = s_prefs.getBool("inv", false);
     s_rgbSwapped = s_prefs.getBool("rgbswap", false);
     s_colorChecked = s_prefs.getBool("colorchk", false);
@@ -897,6 +898,9 @@ void cycleDeskBackground()     { stepDeskBackground(1); }
 void cyclePrevDeskBackground() { stepDeskBackground(-1); }
 
 bool backgroundSelectable(Background b) {
+    // CyberApe: space only. STARFIELD (rockets + ships), SPECTRUM (the live
+    // RF trace) and plain BLACK; everything else is retired.
+    return b == Background::STARFIELD || b == Background::SPECTRUM || b == Background::BLACK;
     // TUNNEL is retired and never selectable again -- see the note on the
     // enum. Everything else about it is deleted; only the number survives,
     // so that saved bytes keep meaning what they meant.

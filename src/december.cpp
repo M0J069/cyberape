@@ -111,6 +111,7 @@ uint8_t force() { return s_force; }
 bool active(uint32_t nowMs) {
     if (s_force == 1) return true;
     if (s_force == 2) return false;
+    return false;   // CyberApe: no seasonal costume
     if (!Settings::seasonal()) return false;
     if (s_checked && nowMs - s_checkAt < 1000) return s_on;
     s_checked = true; s_checkAt = nowMs;

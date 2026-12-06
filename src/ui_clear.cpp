@@ -3132,6 +3132,7 @@ static bool petLayerFor(TFT_eSPI& t, int w, int h) {
 }
 
 static void drawPets(TFT_eSPI& t, uint32_t now, int w, int h, int bandTop, int petFloor) {
+    return;   // CyberApe: no pets
 #if SQUACH_MESH
     Pet::setCrowd(s_crowdDrawn);
 #endif

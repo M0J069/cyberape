@@ -156,23 +156,31 @@ static uint32_t s_hostActUntil = 0;
 // Which reaction pose a SHOCKED mood strikes — varies by what triggered
 // it so a detection actually reads differently depending on the type,
 // instead of every alert getting the same generic startle.
-enum class ReactPose : uint8_t { STARTLED, HANDS_UP, COVER_FACE, POINT_SHADES, DISGUST, LOOK_UP, LOOK_AROUND };
+enum class ReactPose : uint8_t { STARTLED, HANDS_UP, COVER_FACE, POINT_SHADES, DISGUST, LOOK_UP, LOOK_AROUND,
+                                 CHEST_BEAT, POCKET_PAT, POINT_OUT };   // CyberApe additions, appended
 
 static ReactPose reactPoseFor(DetectionType t) {
     switch (t) {
-        case DetectionType::AXON:    return ReactPose::HANDS_UP;    // "don't shoot" — it's law enforcement gear
+        case DetectionType::AXON:
+        case DetectionType::RAVEN:   return ReactPose::HANDS_UP;    // law enforcement kit: hands where they can see 'em
         case DetectionType::FLOCK:
         case DetectionType::ALPR:
         case DetectionType::CAMERA:
-        case DetectionType::RING:    return ReactPose::COVER_FACE;  // something's taking his picture
-        case DetectionType::META:    return ReactPose::POINT_SHADES;// smart glasses — he points at his own shades
-        case DetectionType::SKIMMER: return ReactPose::DISGUST;     // a skimmer is just gross
-        case DetectionType::DRONE:   return ReactPose::LOOK_UP;     // eyes in the sky
+        case DetectionType::RING:    return ReactPose::COVER_FACE;  // covers his visor -- no photos of the talent
+        case DetectionType::META:    return ReactPose::POINT_SHADES;// smart glasses -- points at his own shades
+        case DetectionType::SKIMMER: return ReactPose::DISGUST;     // gross
+        case DetectionType::DRONE:
+        case DetectionType::LORAWAN: return ReactPose::LOOK_UP;     // something overhead
         case DetectionType::AIRTAG:
         case DetectionType::SAMSUNG_TAG:
         case DetectionType::GOOGLE_TAG:
-        case DetectionType::TILE:    return ReactPose::LOOK_AROUND; // something's tracking him
-        default:                     return ReactPose::STARTLED;   // UNKNOWN, RAVEN
+        case DetectionType::TILE:    return ReactPose::POCKET_PAT;  // pats down his suit for a stowaway tracker
+        case DetectionType::DEAUTH:
+        case DetectionType::EVILTWIN:return ReactPose::CHEST_BEAT;  // an attack: full silverback
+        case DetectionType::HACKER:  return ReactPose::POINT_OUT;   // "I see you"
+        case DetectionType::IBEACON:
+        case DetectionType::LISTENER:return ReactPose::LOOK_AROUND;
+        default:                     return ReactPose::STARTLED;
     }
 }
 static ReactPose curReactPose();       // below, once s_reactType is declared
@@ -498,34 +506,63 @@ static const uint8_t NOIR_LINES_N = sizeof(NOIR_LINES) / sizeof(NOIR_LINES[0]);
 // The same register on a catch: the ornate oath first, the plain fact
 // tacked on so the line still tells you what it was.
 static const char* const OATH_LINES[] = {
-    "Holy hopping hotspots. %s.",
-    "Great galloping glass fibre! %s. Act natural.",
-    "Sweet screaming sensor arrays. A %s. Of course.",
-    "By the beard of the modem, a %s.",
-    "Well slap me with a spectrum analyser. %s.",
-    "Suffering skimmers, a %s. Nobody move. Or move. I'm not the boss of you.",
-    "Jumping jitterbugs of the junction box, %s.",
-    "Great heaving heatmaps. %s. I love this job.",
+    "Great galloping gamma rays! %s.",
+    "By my silver back -- a %s.",
+    "Banana-split my boosters! %s!",
+    "Houston, we have a %s.",
+    "OOH-OOH-AH! %s!",
+    "Sweet supernova sauce. A %s.",
+    "Holy helmet hair. %s.",
+    "Jumping Jupiter jungles, %s!",
 };
 static const uint8_t OATH_LINES_N = sizeof(OATH_LINES) / sizeof(OATH_LINES[0]);
 
-struct DetLines { const char* a; const char* b; };
-// Indexed by DetectionType (UNKNOWN..RING), matches state.h ordering.
+struct DetLines { const char* l[4]; };
+// Indexed by DetectionType, matches state.h ordering. Four per type so a
+// busy street doesn't hear the same joke twice in a row.
 static const DetLines DET_LINES[] = {
-    { "Something's out there.",              "Unknown signal. Stay sharp." },      // UNKNOWN
-    { "Flock spotted. Big Brother waves.",   "ALPR camera. You're cataloged." },   // FLOCK
-    { "Axon gear nearby. Mind your manners.","Body cam up. Smile back." },         // AXON
-    { "Ray-Bans that snitch. Wild times.",   "Someone's glasses are recording." }, // META
-    { "Card skimmer! Don't swipe there.",    "Rude little Bluetooth device." },    // SKIMMER
-    { "Gunshot sensor pinged. Stay sharp.",  "Raven detected. Eyes open." },       // RAVEN
-    { "AirTag nearby. Hope it's yours.",     "Something's tracking something." },  // AIRTAG
-    { "Eyes in the sky. Literally.",         "Drone up. Wave if ready." },         // DRONE
-    { "Plate reader spotted. Classic.",      "ALPR sees you. Smile." },            // ALPR
-    { "Camera detected. Smile, legend.",     "Someone's watching. Look good." },   // CAMERA
-    { "Samsung tag pinged. Somebody's tagged.","Galaxy SmartTag nearby. Hm." },     // SAMSUNG_TAG
-    { "Google's tracking network says hi.",  "Find My Device? Found by me." },     // GOOGLE_TAG
-    { "Tile detected. Hope it's a friend.",  "Something tiny is tracking something." }, // TILE
-    { "Ring cam spotted. Smile for Amazon.", "Someone's doorbell is judging you." },    // RING
+    {{ "Unknown blip on the scope.", "Something's out there. Helmet on.",
+       "Mystery signal. I'll sniff it later.", "Hmm. Smells like electronics." }},                   // UNKNOWN
+    {{ "Flock cam! Visor down, no autographs.", "Plate reader. They're logging the rocket.",
+       "Flock spotted. Big Brother, small brain.", "No photos of the talent, Flock." }},             // FLOCK
+    {{ "Body cam nearby. Hands visible, ape.", "Axon gear. Best behavior, everyone.",
+       "Cops in orbit. I'm just a tourist.", "Body cam up. Smile like a good ape." }},               // AXON
+    {{ "Those glasses are recording. I see you.", "Snitch shades! Mine are just cool.",
+       "Ray-Bans with a camera. Rude.", "Spy specs detected. Mine are better." }},                  // META
+    {{ "CARD SKIMMER. Don't swipe there!", "Skimmer! Gross. Keep your banana bucks.",
+       "Bluetooth skimmer. Pay with cash, pal.", "Something nasty is in that card slot." }},        // SKIMMER
+    {{ "Gunshot sensor. Keep it down, crew.", "Raven listening. Quiet, quiet.",
+       "Acoustic sensor overhead. Shh.", "The walls have ears. Big ones." }},                      // RAVEN
+    {{ "AirTag! Who stowed that on my rocket?", "Tracker aboard. Patting down the suit...",
+       "AirTag nearby. Hope it's yours.", "Something's riding along with us." }},                  // AIRTAG
+    {{ "Bogey overhead! Shields up!", "Drone in the sky. Eyes up, crew.",
+       "Eyes in the sky. Not mine.", "UFO? No. Drone. Close enough." }},                          // DRONE
+    {{ "Plate reader. They're logging the rocket.", "ALPR! Nobody read my plates.",
+       "License plate cam. Fly casual.", "Plate scanner. Ape-mobile is unregistered." }},          // ALPR
+    {{ "Camera spotted. Visor down!", "Someone's filming. Look magnificent.",
+       "Lens detected. No pictures!", "Smile. Or don't. I'm hiding." }},                          // CAMERA
+    {{ "SmartTag aboard! Check the cargo bay.", "Samsung tracker. Somebody's tagged.",
+       "Galaxy tag. Wrong galaxy, buddy.", "Stowaway SmartTag. Patting down..." }},               // SAMSUNG_TAG
+    {{ "Google tracker nearby. Checking pockets.", "Find My Device? Found by ME.",
+       "Google tag in range. Suspicious.", "A tracker. Not my banana." }},                        // GOOGLE_TAG
+    {{ "Tile tracker! Is that riding with us?", "Tile nearby. Somebody's keys? Or me?",
+       "Tiny tracker. Big suspicion.", "Tile detected. Pocket check!" }},                         // TILE
+    {{ "Ring cam. Smile for Amazon.", "Doorbell's judging me again.",
+       "Ring camera. No solicitors, no apes.", "Porch spy spotted. Visor down." }},                // RING
+    {{ "DEAUTH ATTACK! Somebody's kicking us off!", "Deauth flood! NOT ON MY SHIP!",
+       "Someone's jamming the WiFi. Ape mad.", "Deauth storm! Hold the line!" }},                 // DEAUTH
+    {{ "EVIL TWIN! Fake network, don't connect!", "Imposter WiFi. I know the real one.",
+       "Rogue access point. Nice try, space pirate.", "Twin network! One of them is lying." }},  // EVILTWIN
+    {{ "Retail beacon. They want to sell me bananas.", "iBeacon pinging. Not buying.",
+       "Shop tracker beacon. Walk faster.", "Proximity beacon. Personal space, please." }},       // IBEACON
+    {{ "Hacker gear! I see you, script kid.", "Flipper in the airlock. Busted.",
+       "Pentest toy spotted. Hands off my ship.", "Hacker tools nearby. I'm watching YOU." }},    // HACKER
+    {{ "LoRaWAN network. Meters chatting.", "Long-range sensors in orbit.",
+       "City sensor net. Hello, meters.", "LoRaWAN up there. Low and slow." }},                   // LORAWAN
+    {{ "One of YOUR alerts! Look alive!", "Your watchlist hit. Called it.",
+       "My alert tripped. Eyes open.", "That's one you asked me to find!" }},                     // MINE
+    {{ "Smart speaker. It's listening.", "A mic in the room. Whisper.",
+       "Listening device nearby. Shh.", "Speaker with ears. Mind the gossip." }},                 // LISTENER
 };
 static const uint8_t DET_LINES_N = sizeof(DET_LINES) / sizeof(DET_LINES[0]);
 
@@ -1317,6 +1354,7 @@ void wearForBench(int8_t idx) { s_benchOutfit = (idx >= 0 && idx < (int8_t)OUTFI
 
 bool jailed();
 static OutfitId currentOutfit() {
+    return OutfitId::SPACE;   // CyberApe: the space suit is who he is
     if (s_outfitOverride >= 0 && s_outfitOverride < (int8_t)OUTFITS_N)
         return (OutfitId)s_outfitOverride;
     if (jailed()) return OutfitId::STRIPES;
@@ -1620,7 +1658,9 @@ void trigger(Event evt, DetectionType dt, uint32_t lifetimeTotal, uint32_t hitCo
     switch (evt) {
         case Event::DETECTION: {
             mood = Mood::SHOCKED;
-            moodUntil = now + tempo(1400);
+            // CyberApe: reactions are the show -- hold the pose longer, and
+            // longer still for attacks (the chest-beat needs room to land).
+            moodUntil = now + tempo(reactPoseFor(dt) == ReactPose::CHEST_BEAT ? 3600 : 2600);
             s_hostReact = -1;  // a real one, not an emote's borrowed pose
             s_dtStart = now;   // see the double-take offset in tick()
             // Map RSSI onto 0..1. Anything at or below -100 dBm is the
@@ -1637,8 +1677,8 @@ void trigger(Event evt, DetectionType dt, uint32_t lifetimeTotal, uint32_t hitCo
             }
             s_reactType = dt;
             // Attacks get a shudder once the double-take has run its course.
-            if (dt == DetectionType::DEAUTH || dt == DetectionType::EVILTWIN || dt == DetectionType::HACKER)
-                s_shakeStart = now + DT_TOTAL_MS;
+            // CyberApe: attacks get the chest-beat instead of the shake-off,
+            // which also overwrote his line with a SHAKE_LINES one.
             // The same kind of thing, back within half a minute and at least
             // six dB closer: he takes a step back. Three steps is as far as he
             // goes, and the steps fade once it has been quiet a while.
@@ -1662,8 +1702,7 @@ void trigger(Event evt, DetectionType dt, uint32_t lifetimeTotal, uint32_t hitCo
             refreshOutfitUnlocks();
             // C1iPPY is the second thing anybody earns: ten catches, between
             // TINFOIL at five and SHADOW at fifteen.
-            if (lifetimeTotal >= CLIPPY_CATCHES)
-                unlockClippy("It looks like you caught ten things. Want help?");
+
 
             // Streak/session/heat bookkeeping for the Diary screen and
             // the activity-biased idle chatter below — none of this
@@ -1749,9 +1788,14 @@ void trigger(Event evt, DetectionType dt, uint32_t lifetimeTotal, uint32_t hitCo
             } else {
                 uint8_t idx = (uint8_t)dt;
                 if (idx >= DET_LINES_N) idx = 0;
-                const char* base = random(0, 2) ? DET_LINES[idx].a : DET_LINES[idx].b;
+                // Never the same line twice in a row for the same type.
+                static uint8_t lastPick[(int)DetectionType::COUNT + 1];
+                uint8_t li = (uint8_t)random(0, 4);
+                if (li == lastPick[idx]) li = (uint8_t)((li + 1 + random(0, 3)) % 4);
+                lastPick[idx] = li;
+                const char* base = DET_LINES[idx].l[li];
                 static char oath[96];
-                if (random(0, 3) == 0) {
+                if (random(0, 5) == 0) {
                     snprintf(oath, sizeof oath, pick(OATH_LINES, OATH_LINES_N), detectionTypeName(dt));
                     base = oath;
                 }
@@ -2977,6 +3021,7 @@ void noteSettingsOpened() {
 bool petEnabled()  { ensurePrefsLoaded(); return s_petSel != 0;  }
 
 PetId petChoice() {
+    return PetId::OFF;   // CyberApe: no pets
     ensurePrefsLoaded();
     return (s_petSel < (uint8_t)PetId::COUNT) ? (PetId)s_petSel : PetId::OFF;
 }
@@ -6483,7 +6528,7 @@ static void drawBody(TFT_eSPI& t, int cx, int hy, int headTopY, uint32_t now, Mo
     // still gets the full rainbow flourish, it just settles back to
     // gold afterward instead of plain brown.
     uint16_t furMain = FUR_MAIN, furLight = FUR_LIGHT;
-    switch (currentStage()) {
+    switch (GrowthStage::FLEDGLING) {   // CyberApe: fur stays gorilla
         case GrowthStage::TRACKER:
             furMain  = blend(FUR_MAIN, CYAN, 50);
             furLight = blend(FUR_LIGHT, CYAN, 50);
@@ -7362,6 +7407,34 @@ static void drawBody(TFT_eSPI& t, int cx, int hy, int headTopY, uint32_t now, Mo
                 keyRR(cx2 - S(18), hy + S(22), S(8), S(22), S(3));
         t.fillRoundRect(cx2 - S(18), hy + S(22), S(8), S(22), S(3), furLight);
                 break;
+            case ReactPose::CHEST_BEAT: {
+                // Fists take turns on his chest, fast. The off arm cocks
+                // back out to the side ready for its turn.
+                const bool leftTurn = ((now / 170) & 1u) == 0;
+                if (leftTurn) {
+                    limbTo(cx2 - S(11), hy + S(26), cx2 - S(4), hy + S(31));
+                    limbTo(cx2 + S(11), hy + S(26), cx2 + S(21), hy + S(20));
+                } else {
+                    limbTo(cx2 - S(11), hy + S(26), cx2 - S(21), hy + S(20));
+                    limbTo(cx2 + S(11), hy + S(26), cx2 + S(4), hy + S(31));
+                }
+                break;
+            }
+            case ReactPose::POCKET_PAT: {
+                // Both hands pat down his hips, alternating, like he's
+                // checking his suit pockets for a stowaway tracker.
+                const float pp = sinf((float)(now % 360) / 360.0f * 6.2831853f);
+                limbTo(cx2 - S(11), hy + S(26), cx2 - S(14), hy + S(42) + (int)(pp * S(3)));
+                limbTo(cx2 + S(11), hy + S(26), cx2 + S(14), hy + S(42) - (int)(pp * S(3)));
+                break;
+            }
+            case ReactPose::POINT_OUT: {
+                // One arm straight out at it, the other fist on his hip.
+                const int8_t sd = (s_reactType == DetectionType::HACKER && (now / 4000) % 2) ? -1 : 1;
+                limbTo(cx2 + sd * S(11), hy + S(26), cx2 + sd * S(30), hy + S(20) + shake / 2);
+                limbTo(cx2 - sd * S(11), hy + S(26), cx2 - sd * S(15), hy + S(38));
+                break;
+            }
             case ReactPose::LOOK_UP:
             case ReactPose::LOOK_AROUND:
             case ReactPose::STARTLED:
@@ -7535,79 +7608,28 @@ static void drawBody(TFT_eSPI& t, int cx, int hy, int headTopY, uint32_t now, Mo
         }
     }
 
-    // Head — broader jaw than before, brow ridge over the eyes.
+    // ---- CyberApe: gorilla head --------------------------------------
+    // Peaked crown (the sagittal crest every gorilla has), a broad dark
+    // head, a leathery face mask with a heavy brow ridge, and a lighter
+    // muzzle with flared nostrils. Sits inside the SPACE helmet.
+    t.fillEllipse(cx2, hh + S(4), S(11), S(8), furLight);
+    t.fillEllipse(cx2, hh + S(4), S(10), S(7), furMain);
     t.fillRoundRect(cx2 - S(15), hh, S(30), S(24), S(7), furLight);
-    t.fillRoundRect(cx2 - S(12), hh + S(2), S(24), S(19), S(5), furMain);
-    t.fillRoundRect(cx2 - S(9),  hh + S(7), S(18), S(11), S(4),
-                    outfitNow == OutfitId::SHAMBLER ? SH_SKIN : SKIN_TAN);
+    t.fillRoundRect(cx2 - S(14), hh + S(1), S(28), S(22), S(6), furMain);
+    // Face mask
+    t.fillRoundRect(cx2 - S(11), hh + S(4), S(22), S(18), S(6), SKIN_TAN);
+    // Brow ridge -- peeks out above the shades, and is what makes him an ape
+    t.fillRoundRect(cx2 - S(13), hh + S(1), S(26), S(5), S(2), APE_BROW);
+    // Muzzle + nostrils
+    t.fillEllipse(cx2, hh + S(18), S(8), S(5), APE_MUZZLE);
+    t.fillEllipse(cx2 - S(2), hh + S(15) + 1, S(1) + 1, S(1), APE_BROW);
+    t.fillEllipse(cx2 + S(2), hh + S(15) + 1, S(1) + 1, S(1), APE_BROW);
 
-    // A cowlick, plus a couple of smaller shaggy fringe tufts either side.
-    //
-    // This used to be ONE symmetrical triangle 14 units tall -- a sagittal
-    // crest, the pronounced skull peak real bigfoot sightings always mention.
-    // Anatomically the better reference, and the wrong shape: a single tall
-    // point centred over his face read as a spear tip or a party hat, and at
-    // his current size the tip was clipping off the top of the screen.
-    //
-    // Two spikes now, and the asymmetry is the whole point. A short one on
-    // the left and a taller one leaning right reads as hair that slept
-    // funny rather than as a bone ridge, which is both friendlier and more
-    // animal. Nothing here is centred, deliberately: the lean is what stops
-    // it looking like a shape and starts it looking like a cowlick.
-    //
-    // 9 units at the tallest against the old 14. It costs him no size --
-    // CREST_REACH guarantees the 4-unit side tufts, not this -- but it does
-    // mean his silhouette no longer runs off the top at rest.
-    //
-    // Skipped for BLUE BLUR, the same way the top hat just below is skipped
-    // for UNICORN and for the same reason: that outfit already puts its own
-    // quills across this exact spot. In brown fur this reads as hair, but
-    // BLUE BLUR recolours him blue, so it stops reading as fur and starts
-    // reading as a stray quill among the swept-back ones -- the one shape in
-    // that silhouette that doesn't belong. Every other outfit, and plain
-    // Squachy, still get it.
-    // PARKA joins BLUE BLUR in skipping it, for a plainer reason: it is under
-    // a hood. The side tufts go with it -- they reach as high as this does
-    // and would poke through the fur trim.
-    // TANOOKI too: its hood has the pointed ears instead.
-    // YZZERD: it is under a hat.
-    if (outfitNow != OutfitId::PARKA && outfitNow != OutfitId::TANOOKI && outfitNow != OutfitId::YZZERD &&
-        outfitNow != OutfitId::OVER9000) {
-    if (currentOutfit() != OutfitId::BLUEBLUR) {
-        // The short one, upright.
-        keyT(cx2 - S(7), hh + S(2), cx2 - S(4), hh - S(5), cx2 - S(1), hh + S(2));
-        t.fillTriangle(cx2 - S(7), hh + S(2), cx2 - S(4), hh - S(5), cx2 - S(1), hh + S(2), furLight);
-        // The tall one, apex pushed out over its own right base corner so
-        // the whole tuft leans instead of standing to attention.
-        //
-        // 80% of nine units, written as the scaled fraction rather than
-        // rounded to S(7): one base unit is under three pixels at CLEAR's
-        // scale, so rounding to whole units here is a 3% step and there is
-        // no reason to take it. Picked off eight rendered heights rather
-        // than by eye -- at nine it read as a horn, and this is the point
-        // where it goes back to reading as hair.
-        const int tallApex = hh - (S(9) * 80) / 100;
-        keyT(cx2 - S(2), hh + S(2), cx2 + S(6), tallApex, cx2 + S(6), hh + S(2));
-        t.fillTriangle(cx2 - S(2), hh + S(2), cx2 + S(6), tallApex, cx2 + S(6), hh + S(2), furLight);
-    }
-        keyT(cx2 - S(13), hh + S(3), cx2 - S(9), hh - S(4), cx2 - S(5), hh + S(3));
-        t.fillTriangle(cx2 - S(13), hh + S(3), cx2 - S(9), hh - S(4), cx2 - S(5), hh + S(3), furLight);
-        keyT(cx2 + S(5),  hh + S(3), cx2 + S(9), hh - S(4), cx2 + S(13),hh + S(3));
-        t.fillTriangle(cx2 + S(5),  hh + S(3), cx2 + S(9), hh - S(4), cx2 + S(13),hh + S(3), furLight);
-    }
-
-    // Ears — small and tucked close, like a real Sasquach rather than
-    // a cartoon animal's.
-    t.fillCircle(cx2 - S(15), hh + S(13), S(3), furMain);
-    t.fillCircle(cx2 + S(15), hh + S(13), S(3), furMain);
-    t.fillCircle(cx2 - S(15), hh + S(13), S(1), SKIN_DARK);
-    t.fillCircle(cx2 + S(15), hh + S(13), S(1), SKIN_DARK);
-
-    // Blush. Not on SHAMBLER: nothing about him is rosy.
-    if (outfitNow != OutfitId::SHAMBLER) {
-        t.fillCircle(cx2 - S(8), hh + S(15), S(2), VAPOR_PINK);
-        t.fillCircle(cx2 + S(8), hh + S(15), S(2), VAPOR_PINK);
-    }
+    // Ears -- small, dark, set low on the sides of the head.
+    t.fillCircle(cx2 - S(15), hh + S(12), S(3), furMain);
+    t.fillCircle(cx2 + S(15), hh + S(12), S(3), furMain);
+    t.fillCircle(cx2 - S(15), hh + S(12), S(1) + 1, SKIN_DARK);
+    t.fillCircle(cx2 + S(15), hh + S(12), S(1) + 1, SKIN_DARK);
 
     // Where the shades are, for the scouter's tap. Our own Squachy only.
     if (s_outfitOverride < 0) {
@@ -7621,14 +7643,38 @@ static void drawBody(TFT_eSPI& t, int cx, int hy, int headTopY, uint32_t now, Mo
         int pdx = 0, pdy = 0;
         if (pose == ReactPose::LOOK_UP) {
             pdy = -S(2);
-        } else if (pose == ReactPose::LOOK_AROUND) {
+        } else if (pose == ReactPose::LOOK_AROUND || pose == ReactPose::POCKET_PAT) {
             pdx = (int)(sinf((float)(now % 600) / 600.0f * 6.2831853f) * S(2));
         }
+        if (pose == ReactPose::CHEST_BEAT) {
+            // Angry silverback: slit eyes under a hard V brow, and a roar
+            // with fangs.
+            t.fillRect(cx2 - S(8), hh + S(9), S(6), S(2), WHITE);
+            t.fillRect(cx2 + S(2), hh + S(9), S(6), S(2), WHITE);
+            t.fillRect(cx2 - S(6), hh + S(9), S(2), S(2), TFT_RED);
+            t.fillRect(cx2 + S(4), hh + S(9), S(2), S(2), TFT_RED);
+            wideLine(t, cx2 - S(10), hh + S(5), cx2 - S(2), hh + S(8), S(1) + 1, APE_BROW);
+            wideLine(t, cx2 + S(10), hh + S(5), cx2 + S(2), hh + S(8), S(1) + 1, APE_BROW);
+            const int roar = S(5) + (int)(((now / 170) & 1u) ? S(1) : 0);
+            t.fillRoundRect(cx2 - S(6), hh + S(15), S(12), roar, S(2), BLACK);
+            t.fillRoundRect(cx2 - S(4), hh + S(15) + roar - S(2), S(8), S(2), S(1), TFT_RED);
+            t.fillTriangle(cx2 - S(5), hh + S(15), cx2 - S(3), hh + S(15), cx2 - S(4), hh + S(17), WHITE);
+            t.fillTriangle(cx2 + S(3), hh + S(15), cx2 + S(5), hh + S(15), cx2 + S(4), hh + S(17), WHITE);
+        } else if (pose == ReactPose::POINT_OUT) {
+            // Suspicious squint, one brow up, flat mouth.
+            t.fillRect(cx2 - S(8), hh + S(9), S(6), S(2), WHITE);
+            t.fillEllipse(cx2 + S(5), hh + S(9), S(3), S(3), WHITE);
+            t.fillCircle(cx2 + S(6), hh + S(9), S(1), BLACK);
+            t.fillRect(cx2 - S(6), hh + S(9), S(2), S(2), BLACK);
+            wideLine(t, cx2 + S(2), hh + S(5), cx2 + S(9), hh + S(3), S(1) + 1, APE_BROW);
+            if (!noMouth) wideLine(t, cx2 - S(4), hh + S(19), cx2 + S(4), hh + S(18), S(1) + 1, BLACK);
+        } else {
         t.fillEllipse(cx2 - S(5), hh + S(9), S(3), S(4), WHITE);
         t.fillEllipse(cx2 + S(5), hh + S(9), S(3), S(4), WHITE);
         t.fillCircle(cx2 - S(5) + pdx, hh + S(9) + pdy, S(1), BLACK);
         t.fillCircle(cx2 + S(5) + pdx, hh + S(9) + pdy, S(1), BLACK);
         if (!noMouth) t.fillEllipse(cx2, hh + S(18), S(4), S(5), BLACK);
+        }
 
         // The pointing/covering gesture for these reactions lands on
         // the face, so it's drawn last, in front of the head just
