@@ -971,6 +971,7 @@ static int   s_topLimit = -10000;
 // detail itself change size as he moves, which reads as the costume breathing.
 static int   s_hyCeiling = -10000;
 static float s_lastScale = 1.0f;
+static const bool s_cyberApe = true;   // false = the original SquachWatch body, for comparison
 
 static const uint32_t SCOUT_READ_MS = 2300;    // the climb
 static const uint32_t SCOUT_MS      = 3100;    // the climb and the bang
@@ -6499,8 +6500,12 @@ static void ankleCuff(TFT_eSPI& t, float scale, bool own) {
     }
 }
 
+#include "ape_draw.inc"
+
 static void drawBody(TFT_eSPI& t, int cx, int hy, int headTopY, uint32_t now, Mood m, float scale,
                      bool forceTalking = false, bool ownsBubble = true) {
+    // CyberApe: the gorilla replaces the old body outright.
+    if (s_cyberApe) { drawApe(t, cx, hy, now, m, scale); return; }
     auto S = [scale](int v) { return (int)(v * scale); };
     int cx2 = cx;
 
