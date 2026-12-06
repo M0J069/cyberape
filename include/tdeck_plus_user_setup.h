@@ -12,7 +12,7 @@
 // steps it.
 #pragma once
 
-#define USER_SETUP_INFO    "SquachWatch-CYD / LilyGo T-Deck Plus / ST7789 320x240"
+#define USER_SETUP_INFO    "CyberApe-CYD / LilyGo T-Deck Plus / ST7789 320x240"
 #define ST7789_DRIVER
 #define TFT_WIDTH   240
 #define TFT_HEIGHT  320

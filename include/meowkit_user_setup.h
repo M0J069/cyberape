@@ -16,7 +16,7 @@
 // Pins from the maker's published v1.0.4 pin map, checked on the unit.
 #pragma once
 
-#define USER_SETUP_INFO    "SquachWatch-CYD / MeowKit-S3 / ST7789 320x240"
+#define USER_SETUP_INFO    "CyberApe-CYD / MeowKit-S3 / ST7789 320x240"
 #define ST7789_DRIVER
 #define TFT_WIDTH   240
 #define TFT_HEIGHT  320

@@ -7,7 +7,7 @@
 // from M5Stack's StickS3 page and M5GFX's autodetect for the board.
 #pragma once
 
-#define USER_SETUP_INFO    "SquachWatch-CYD / M5Stack StickS3 / ST7789 135x240"
+#define USER_SETUP_INFO    "CyberApe-CYD / M5Stack StickS3 / ST7789 135x240"
 #define ST7789_DRIVER
 #define TFT_WIDTH   135
 #define TFT_HEIGHT  240

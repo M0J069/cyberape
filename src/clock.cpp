@@ -984,7 +984,7 @@ void pollSerial() {
                 Settings::setMascotTempoPct((uint8_t)strtoul(arg, nullptr, 10));
                 Squachy::setTempo(Settings::mascotTempoPct());
             }
-            Serial.printf("[tempo] Squachy at %u%% -- a 2 s mood lasts %lu ms\n",
+            Serial.printf("[tempo] Ape at %u%% -- a 2 s mood lasts %lu ms\n",
                           (unsigned)Settings::mascotTempoPct(), (unsigned long)(2000UL * Settings::mascotTempoPct() / 100));
         } else if (strncasecmp(line, "PACE", 4) == 0) {
             // PACE N: the mascot steps every N ms from now on (this boot).

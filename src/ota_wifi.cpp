@@ -365,7 +365,7 @@ Reply get(WiFiClient& c, const char* file, uint32_t timeoutMs) {
         c.stop();
         r = Reply();
         if (!connectSite(c, timeoutMs > 20000 ? 20000 : timeoutMs)) { noteWhy(r); return r; }
-        const size_t sent = c.printf("GET %s HTTP/1.1\r\nHost: %s\r\nUser-Agent: SquachWatch/%s\r\nConnection: close\r\n\r\n",
+        const size_t sent = c.printf("GET %s HTTP/1.1\r\nHost: %s\r\nUser-Agent: CyberApe/%s\r\nConnection: close\r\n\r\n",
                                      path, s_host, FIRMWARE_VERSION);
         char line[128];
         const uint32_t tw = millis();
@@ -758,6 +758,9 @@ void run(void*) {
 int8_t bestSavedInScan();   // below, with the rest of the list
 
 bool begin() {
+    // CyberApe: no over-the-air updates. Its releases are not SquachWatch's,
+    // and the update server would install SquachWatch over it. USB only.
+    return false;
     if (s_state != State::OFF) return true;
     if (Security::locked() || !OtaCore::available()) return false;
     // A cancelled attempt's task can still be unwinding an HTTP request it is
@@ -953,6 +956,9 @@ void connect(const char* ssid, const char* pass, bool save) {
 }
 
 bool bootCheck(uint32_t budgetMs) {
+    // CyberApe: no over-the-air updates. Its releases are not SquachWatch's,
+    // and the update server would install SquachWatch over it. USB only.
+    (void)budgetMs; return false;
     readSaved();
     if (!s_n) return false;
     const uint32_t t0 = millis();

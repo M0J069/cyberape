@@ -19,7 +19,7 @@
 // 0x38), shared with the ES8311 audio codec at 0x18. See setup().
 #pragma once
 
-#define USER_SETUP_INFO    "SquachWatch-CYD / Freenove ESP32-S3 2.8 inch / ILI9341"
+#define USER_SETUP_INFO    "CyberApe-CYD / Freenove ESP32-S3 2.8 inch / ILI9341"
 
 #define ILI9341_2_DRIVER
 #define TFT_WIDTH   240

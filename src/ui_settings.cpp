@@ -482,7 +482,7 @@ static const char* groupName(RowGroupId g) {
     switch (g) {
         case RowGroupId::APPEARANCE: return "APPEARANCE";
         case RowGroupId::BEHAVIOR:   return "BEHAVIOR";
-        case RowGroupId::SQUACHY:    return "SQUACHY";
+        case RowGroupId::SQUACHY:    return "APE";
         case RowGroupId::DESK:       return "DESK";
         case RowGroupId::SQUAD:      return "SQUAD";
         case RowGroupId::FONTS:      return "TEXT SIZE";
@@ -677,9 +677,9 @@ static void rowPanel(TFT_eSPI& t, int w, int y, int hgt);   // below, with the o
 // The preview: a box with a sample of the kind moved last, drawn by the same
 // code that draws the real thing, so what it shows is what the screens get.
 #if defined(SQW_SMALL)
-static const char* const PREVIEW_TEXT = "Squachy spotted a tracker tagging along. Pick a row to see where it went.";
+static const char* const PREVIEW_TEXT = "Ape spotted a tracker tagging along. Pick a row to see where it went.";
 #else
-static const char* const PREVIEW_TEXT = "Squachy spotted a tracker tagging along. Tap a row to see where it went.";
+static const char* const PREVIEW_TEXT = "Ape spotted a tracker tagging along. Tap a row to see where it went.";
 #endif
 static const char* const PREVIEW_SAY  = "Like this?";
 static const char* const PREVIEW_PET  = "Me next!";
@@ -1605,7 +1605,7 @@ static void rowContent(SettingsRow r, const DetectionEngine& eng, char* valBuf, 
         case SettingsRow::WD_KEY:
             label = "WIGLE KEY";
             if (WigleUp::hasKey()) value = WigleUp::keyName()[0] ? WigleUp::keyName() : "SET";
-            else value = "SET IT AT SQUACHWATCH.COM";
+            else value = "SET IT AT CYBERAPE.COM";
             break;
         case SettingsRow::WD_LAST: {
             label = "LAST UPLOAD";
@@ -1622,7 +1622,7 @@ static void rowContent(SettingsRow r, const DetectionEngine& eng, char* valBuf, 
 #else
         case SettingsRow::WD_WEB:
             label = "UPLOAD";
-            value = "AT SQUACHWATCH.COM";
+            value = "AT CYBERAPE.COM";
             break;
 #endif
 #endif
@@ -1701,7 +1701,7 @@ static void rowContent(SettingsRow r, const DetectionEngine& eng, char* valBuf, 
         case SettingsRow::SHADES_COLOR:
             label = "SHADES COLOR"; value = Squachy::shadesColorName();
             break;
-        // "SIZE" rather than "SQUACHY SIZE": this row is already under the
+        // "SIZE" rather than "APE SIZE": this row is already under the
         // SQUACHY heading, and the longer label plus "MEDIUM" overruns a
         // 240px portrait row by two pixels at text size 2.
         case SettingsRow::SQUACHY_SIZE:
@@ -1719,7 +1719,7 @@ static void rowContent(SettingsRow r, const DetectionEngine& eng, char* valBuf, 
             break;
         }
         case SettingsRow::SQUACHMESH:
-            label = "SQUACHMESH";
+            label = "APEMESH";
             value = Settings::meshSummary();
             break;
 #endif
@@ -1756,7 +1756,7 @@ static void rowContent(SettingsRow r, const DetectionEngine& eng, char* valBuf, 
             value = Settings::seasonal() ? "AUTO" : "OFF";
             break;
         case SettingsRow::VIEW_DIARY:
-            label = "SQUACHY'S DIARY";
+            label = "APE'S DIARY";
             break;
         case SettingsRow::BINGO: {
             label = "BINGO";
@@ -1770,7 +1770,7 @@ static void rowContent(SettingsRow r, const DetectionEngine& eng, char* valBuf, 
             value = Squachy::mothmanUnlocked() ? "1/1 >" : "0/1 >";
             break;
         case SettingsRow::DEX: {
-            label = "SQUACHY-DEX";
+            label = "APE-DEX";
             static char dexVal[12];
             snprintf(dexVal, sizeof dexVal, "%u/%u >", (unsigned)s_dexCaught, (unsigned)Dex::ENTRIES);
             value = dexVal;

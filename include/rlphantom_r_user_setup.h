@@ -19,7 +19,7 @@
 // public flasher; the capacitive one has never run on a real board.
 #pragma once
 
-#define USER_SETUP_INFO    "SquachWatch-CYD / RL Phantom 2.4 inch resistive / ILI9341"
+#define USER_SETUP_INFO    "CyberApe-CYD / RL Phantom 2.4 inch resistive / ILI9341"
 #if defined(RLPHANTOM_R_ALT)
 // A batch of S024R panels wants the alternate ILI9341 init table: on the
 // plain one it shows a noise band along the bottom quarter and mirrored text

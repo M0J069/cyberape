@@ -23,7 +23,7 @@
 // capacitive chip at boot. Resistive.
 #pragma once
 
-#define USER_SETUP_INFO    "SquachWatch-CYD / Sunton 3.2 inch capacitive (ESP32-2432S032C) / ST7789"
+#define USER_SETUP_INFO    "CyberApe-CYD / Sunton 3.2 inch capacitive (ESP32-2432S032C) / ST7789"
 
 #define ST7789_DRIVER
 #define TFT_WIDTH   240

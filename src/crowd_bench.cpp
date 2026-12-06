@@ -46,7 +46,7 @@ uint32_t s_frameEma = 0, s_drawEma = 0;
 
 const char* const LINES[] = {
     "Did you see that?", "Nice night.", "Anyone else here?", "Big crowd!",
-    "Who brought snacks?", "Squach squad!",
+    "Who brought snacks?", "Ape squad!",
 };
 
 uint32_t ema(uint32_t a, uint32_t s) { return a ? a + ((int32_t)s - (int32_t)a) / 8 : s; }

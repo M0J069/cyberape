@@ -397,7 +397,7 @@ void heatPrefill(uint32_t now) {
 // (It fell behind the strip and through the waterfall as well, and behind the
 // page itself, until 2026-10-16: the owner kept it in the chat window only,
 // and gave the strip the SPECTRUM instead.)
-const char RAIN_GLYPHS[] = "01ABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$%^&*<>{}[]/\\|+=~SASQUACH";
+const char RAIN_GLYPHS[] = "01ABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$%^&*<>{}[]/\\|+=~CYBERAPE";
 const int  RAIN_GN = sizeof(RAIN_GLYPHS) - 1;
 const float CHAT_RAIN_A = 0.3f;
 struct RainCol { float y, v; uint8_t len, depth; bool active; char g[16]; };

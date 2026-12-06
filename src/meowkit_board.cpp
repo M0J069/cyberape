@@ -88,7 +88,7 @@ void firstInstallClean() {
         nvs_commit(h);
         nvs_close(h);
     }
-    Serial.println(ours ? "[meowkit] SquachWatch settings found: first-boot mark written, nothing erased"
+    Serial.println(ours ? "[meowkit] CyberApe settings found: first-boot mark written, nothing erased"
                         : "[meowkit] first boot done: a clean start");
 }
 

@@ -1133,7 +1133,7 @@ void drawDigitalRain(TFT_eSPI& t, uint32_t now, int yStart, int yEnd, bool advan
     static const int  SPACING  = 5;
     static const char GLYPHS[] =
         "01" "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-        "!@#$%^&*<>{}[]/\\|+=~" "SASQUACH";
+        "!@#$%^&*<>{}[]/\\|+=~" "CYBERAPE";
     static const int  GLN      = sizeof(GLYPHS) - 1;
     static const int  MINTRAIL = 17;      // averages ~21, just under the old flat 22
     // Ordered cool -> warm so that indexing them by depth gives distance:
@@ -4213,11 +4213,11 @@ static void termGenLine(char* out, size_t outSize) {
 // instead of the usual generated boot chatter, rendered in a
 // different color so it actually stands out if you're watching.
 static const char* TERM_EGG_LINES[] = {
-    "SQUACHY WAS HERE",
+    "APE WAS HERE",
     "// hi mom",
-    "sudo make me a squachwich",
+    "sudo make me a banana split",
     "ACCESS: GRANTED (nice)",
-    "root@squachwatch: <3",
+    "root@cyberape: <3",
     "you found the secret line",
 };
 static const uint8_t TERM_EGG_COUNT = sizeof(TERM_EGG_LINES) / sizeof(TERM_EGG_LINES[0]);
@@ -10132,7 +10132,7 @@ void drawClockBackdrop(TFT_eSPI& t, uint32_t now, int x, int y, int w, int h, ui
     if (kind == 1) {
         // Digital rain: the same glyphs and the same depth colours as the
         // background, dimmed so the time stays the brightest thing.
-        static const char GL[] = "01ABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$%^&*<>{}[]/\\|+=~SASQUACH";
+        static const char GL[] = "01ABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$%^&*<>{}[]/\\|+=~CYBERAPE";
         static const uint16_t HUE[3] = { VAPOR_PURPLE, CYAN, GREEN };
         const int COL = 6, ROW = 8, TRAIL = 7;
         t.setTextSize(1);

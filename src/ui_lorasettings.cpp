@@ -214,7 +214,7 @@ void buildMain() {
 
     section("DETECTIONS");
     {
-        Row& r = add(DETECT, "SQUACHWATCH DETECTIONS");
+        Row& r = add(DETECT, "CYBERAPE DETECTIONS");
         const uint8_t d = Settings::loraDetect();
         snprintf(r.value, sizeof r.value, "%s", Settings::loraDetectName());
         r.valCol = d == 0 ? Theme::GREEN : d == 1 ? Theme::AMBER : Theme::RED;
@@ -379,7 +379,7 @@ void drawEditLine(TFT_eSPI& t, const Row& r, int y) {
     small(t, x0 + 4, y + 5, p, Theme::WHITE, dim(Theme::WHITE, 22));
     char hint[48];
     switch (s_edit) {
-        case Edit::NAME:      snprintf(hint, sizeof hint, "ENTER SAVES. EMPTY = %s", Squachy::nickname() && *Squachy::nickname() ? "THE NICKNAME" : "SQUACHY"); break;
+        case Edit::NAME:      snprintf(hint, sizeof hint, "ENTER SAVES. EMPTY = %s", Squachy::nickname() && *Squachy::nickname() ? "THE NICKNAME" : "APE"); break;
         case Edit::SHORTNAME: snprintf(hint, sizeof hint, "UP TO 4. ENTER SAVES. EMPTY = DEFAULT"); break;
         case Edit::CH_NAME:   snprintf(hint, sizeof hint, s_addProto == Lora::Proto::MESHCORE ? "#TAG OR A NAME, THEN ENTER" : "THE CHANNEL'S NAME, THEN ENTER"); break;
         default:              snprintf(hint, sizeof hint, s_addProto == Lora::Proto::MESHCORE ? "HEX KEY; EMPTY FOR A #TAG. ENTER" : "BASE64 KEY, THEN ENTER"); break;

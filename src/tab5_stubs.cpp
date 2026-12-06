@@ -38,7 +38,7 @@ uint8_t     percent()       { return 0; }
 uint32_t    bytesReceived() { return 0; }
 uint32_t    bytesExpected() { return 0; }
 const char* failureText()   { return "No Bluetooth update on this board yet."; }
-const char* deviceName()    { return "SquachWatch"; }
+const char* deviceName()    { return "CyberApe"; }
 uint32_t    pairingCode()   { return 0; }
 }  // namespace OtaBle
 

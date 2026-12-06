@@ -16,7 +16,7 @@ bool blank(const char* s) {
 const char* longName(const char* custom, const char* nick) {
     if (!blank(custom)) return custom;
     if (!blank(nick))   return nick;
-    return "SQUACHY";
+    return "APE";
 }
 
 void shortName(const char* customShort, const char* longName, char* out, size_t cap) {
@@ -28,8 +28,8 @@ void shortName(const char* customShort, const char* longName, char* out, size_t 
     if (!blank(customShort)) {
         src = customShort;
         while (*src == ' ') src++;
-    } else if (!longName || !*longName || !strcmp(longName, "SQUACHY")) {
-        src = "SQWT";
+    } else if (!longName || !*longName || !strcmp(longName, "APE")) {
+        src = "CAPE";
     } else {
         src = longName;
     }

@@ -15,7 +15,7 @@
 // time, seen by eye).
 // Reset is not on a free GPIO (the panel answered with nothing driving one),
 // so it is the board's: -1.
-#define USER_SETUP_INFO "SquachWatch-CYD / Marauder V8 / ILI9341"
+#define USER_SETUP_INFO "CyberApe-CYD / Marauder V8 / ILI9341"
 
 #define ILI9341_DRIVER
 #define TFT_WIDTH   240

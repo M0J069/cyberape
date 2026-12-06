@@ -15,7 +15,7 @@
 // the library, and extra_script.py adds the dispatch line for this env.
 #pragma once
 
-#define USER_SETUP_INFO "SquachWatch / M5Stack Tab5 / MIPI-DSI via M5GFX"
+#define USER_SETUP_INFO "CyberApe / M5Stack Tab5 / MIPI-DSI via M5GFX"
 
 // A driver has to be named for the library to compile; nothing is sent to it.
 #define ST7789_DRIVER

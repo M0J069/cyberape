@@ -237,7 +237,7 @@ static const char* const CLIP_TIPS[] = {
     "It looks like nothing is nearby. Would you like me to worry anyway?",
     "Did you know? WiFi has no wires. I checked.",
     "Fun fact: I am also scanning you. Professionally.",
-    "Tip: Squachy works best when he is switched on.",
+    "Tip: Ape works best when he is switched on.",
     "It looks like you want privacy. Have you tried a hat?",
     "Battery low? Have you tried charging it?",
     "Tip: a paperclip opens most locks. Your own locks.",
@@ -258,7 +258,7 @@ static const char* const CLIP_NIGHT[] = {
 static const char* const CLIP_SQUAD[] = {
     "It looks like a friend. Want me to clip you two together?",
     "Visitor detected. Tip: say hello.",
-    "Two Squachys. Twice the advice.",
+    "Two Apes. Twice the advice.",
 };
 static const char* const CLIP_POKE[] = {
     "Would you like help?",
@@ -276,7 +276,7 @@ static const char* const CLIP_THROWN[] = {
     "It looks like gravity. Would you like to turn it off?",
     "I'd rate that throw a six. Low effort.",
     "Office supplies have feelings. Allegedly.",
-    "Have you tried throwing Squachy? He's rounder.",
+    "Have you tried throwing Ape? He's rounder.",
 };
 static const uint8_t CLIP_THROWN_N = sizeof(CLIP_THROWN) / sizeof(CLIP_THROWN[0]);
 static const char* const CLIP_LANDED[] = {
@@ -311,7 +311,7 @@ static const char* clipStreakLine(uint32_t now) {
 }
 // When it is Squachy who gets thrown.
 static const char* const CLIP_SQTHROWN[] = {
-    "It looks like you're throwing Squachy. Need a hand?",
+    "It looks like you're throwing Ape. Need a hand?",
     "Tip: cryptids are not aerodynamic.",
     "I'd give that a seven. Bad landing.",
 };

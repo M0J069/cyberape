@@ -2465,16 +2465,16 @@ bool console(const char* line) {
         static uint32_t s_mcN = 0;
         char text[32];
         snprintf(text, sizeof text, "MC TEST %lu", (unsigned long)++s_mcN);
-        Serial.printf("[lora] bench tx MeshCore \"Squachy: %s\"\n", text);
-        sendText(Proto::MESHCORE, "Squachy", text, 0);       // 0 dBm: a desk, not a county
+        Serial.printf("[lora] bench tx MeshCore \"Ape: %s\"\n", text);
+        sendText(Proto::MESHCORE, "Ape", text, 0);       // 0 dBm: a desk, not a county
         return true;
     }
     if (strncasecmp(a, "TX", 2) == 0 && (a[2] == '\0' || a[2] == ' ')) {
         static uint32_t s_txN = 0;
         char text[32];
-        snprintf(text, sizeof text, "SQUACHY TEST %lu", (unsigned long)++s_txN);
+        snprintf(text, sizeof text, "APE TEST %lu", (unsigned long)++s_txN);
         Serial.printf("[lora] bench tx \"%s\"\n", text);
-        sendText(Proto::MESHTASTIC, "Squachy", text, 0);
+        sendText(Proto::MESHTASTIC, "Ape", text, 0);
         return true;
     }
 #endif

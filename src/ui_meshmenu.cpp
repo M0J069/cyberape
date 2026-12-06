@@ -90,7 +90,7 @@ void uiMeshMenuTick(TFT_eSPI& t, uint32_t now, const DetectionEngine& eng, bool 
     Theme::restorePalette(saved);
     Theme::dimRegion(t, 0, 0, w, h, 128);
 
-    Theme::drawListHeading(t, "SQUACHMESH", Theme::VAPOR_PINK);
+    Theme::drawListHeading(t, "APEMESH", Theme::VAPOR_PINK);
 
     int top, rowH;
     geom(t, top, rowH);

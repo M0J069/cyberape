@@ -225,7 +225,7 @@ bool next(uint32_t now, uint32_t epoch, const char* name, Out& o) {
     }
     if (s_advertDue) {
         s_advertDue = false;
-        o.len = buildAdvert(s_pub, s_prv, stamp, name ? name : "SQUACHY", o.frame);
+        o.len = buildAdvert(s_pub, s_prv, stamp, name ? name : "APE", o.frame);
         if (o.len) {
             s_lastStamp = stamp;
             s_advertSent = true; s_advertMs = now;

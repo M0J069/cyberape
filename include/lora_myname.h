@@ -24,7 +24,7 @@ static const size_t NAME_LEN  = 24;   // characters, not counting the NUL
 static const size_t SHORT_LEN = 4;
 
 // The name that goes on the air: `custom` when it has anything but spaces in
-// it, else `nick` the same way, else "SQUACHY". Never null, never empty.
+// it, else `nick` the same way, else "APE". Never null, never empty.
 const char* longName(const char* custom, const char* nick);
 
 // Meshtastic's short name into out (cap >= SHORT_LEN + 1): `customShort` when

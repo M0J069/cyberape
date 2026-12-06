@@ -359,7 +359,7 @@ void tileRow(TFT_eSPI& t, uint32_t now) {
 // leaves a few sparse drops, a busy one fills the strip), how fast and how
 // long they fall is the motion score, and it runs pink above the MOTION line.
 void stripRain(TFT_eSPI& t, uint32_t now, int x0, int y0, int w, int h, int score, int rate, bool surge, const char* word) {
-    static const char GLYPHS[] = "01ABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$%^&*<>{}[]/|+=~SASQUACH";
+    static const char GLYPHS[] = "01ABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$%^&*<>{}[]/|+=~CYBERAPE";
     const int GLN = sizeof(GLYPHS) - 1, cw = 7, ch = 9;
     const int cols = w / cw, rows = h / ch;
     const float speed = 0.004f + score / 9000.0f;          // rows per ms
@@ -1175,7 +1175,7 @@ void drawScope(TFT_eSPI& t, uint32_t now, uint32_t dt) {
     if (FX(FX_LEGEND) && FX(FX_BLIP)) {   // what you are looking at
         const uint16_t lc = mixc(Theme::BG, Theme::WHITE, 160);
         const int ly0 = FX(FX_STATUS) ? 34 : 64;
-        t.fillRect(9, ly0 + 1, 6, 6, Theme::PINK); textT(t, 20, ly0, "SQUACHY = MOTION", lc, 1);
+        t.fillRect(9, ly0 + 1, 6, 6, Theme::PINK); textT(t, 20, ly0, "APE = MOTION", lc, 1);
         t.drawFastHLine(8, ly0 + 14, 8, Theme::CYAN); textT(t, 20, ly0 + 10, "LINE = WIFI PATH", lc, 1);
         textT(t, 8, ly0 + 20, "FARTHER = STRONGER", lc, 1);
     }
@@ -1741,7 +1741,7 @@ void drawVitals(TFT_eSPI& t, uint32_t now) {
     t.setTextFont(2); const int bw = t.textWidth(b) + 14;
     t.fillRect(580 - bw, 305, bw, 24, Theme::BG); t.drawRect(580 - bw, 305, bw, 24, Theme::CYAN);
     f2(t, 587 - bw, 309, b, Theme::CYAN);
-    // Squachy himself in the corner (the app drew a goggled "Dr. Squach" head
+    // Squachy himself in the corner (the app drew a goggled "Dr. Ape" head
     // here; the real one reads better, asked for 2026-11-17).
     {
         using VP = Squachy::VisitPose;

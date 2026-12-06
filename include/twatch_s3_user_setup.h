@@ -8,7 +8,7 @@
 // utilities.h and their own Setup212 for TFT_eSPI.
 #pragma once
 
-#define USER_SETUP_INFO    "SquachWatch-CYD / T-Watch S3 / ST7789 240x240"
+#define USER_SETUP_INFO    "CyberApe-CYD / T-Watch S3 / ST7789 240x240"
 #define ST7789_DRIVER
 #define TFT_WIDTH   240
 #define TFT_HEIGHT  240

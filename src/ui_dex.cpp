@@ -230,7 +230,7 @@ void drawCard(TFT_eSPI& t, int w, int h, const DetectionEngine& eng) {
         for (uint8_t i = 0; i < nh && ty + lh <= p2b; i++) { t.setCursor(tx, ty); t.print(hab[i]); ty += lh; }
         ty += 3;
         if (ty + 2 * lh <= p2b) {
-            t.setTextColor(Theme::CYAN, panelFill()); t.setCursor(tx, ty); t.print("SQUACHY SAYS"); ty += lh;
+            t.setTextColor(Theme::CYAN, panelFill()); t.setCursor(tx, ty); t.print("APE SAYS"); ty += lh;
             t.setTextColor(Theme::AMBER, panelFill());
             for (uint8_t i = 0; i < ns && ty + lh <= p2b; i++) { t.setCursor(tx, ty); t.print(say[i]); ty += lh; }
         }
@@ -268,7 +268,7 @@ void uiDexTick(TFT_eSPI& t, uint32_t now, const DetectionEngine& eng, bool advan
     Theme::drawActiveBackground(t, now, 0, h, eng, advance);
     Theme::restorePalette(saved);
 
-    Theme::drawTitleBar(t, ">> SQUACHY-DEX <<");
+    Theme::drawTitleBar(t, ">> APE-DEX <<");
     if (s_card < 0) {
         drawIndex(t, w, h, eng);
         Theme::drawPinnedBack(t, "[ BACK ]");

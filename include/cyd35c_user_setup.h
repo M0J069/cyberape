@@ -5,7 +5,7 @@
 // TFT_eSPI's resistive touch must not claim a pin. Contributed in PR #24.
 #pragma once
 
-#define USER_SETUP_INFO    "SquachWatch-CYD / 3.5 inch / ST7796 / GT911"
+#define USER_SETUP_INFO    "CyberApe-CYD / 3.5 inch / ST7796 / GT911"
 
 #define ST7796_DRIVER
 

@@ -828,7 +828,7 @@ __attribute__((unused)) static void diceSceneKey() {
 }
 #endif
 
-// Hidden "unlock every Squachy outfit" gesture: hold the third button (DESK)
+// Hidden "unlock every Ape outfit" gesture: hold the third button (DESK)
 // for CLR_UNLOCK_HOLD_MS on the CLEAR screen (see the CLEAR case's touch
 // handling in loop()) -- replaces a fragile 11-tap sequence that broke once
 // SCAN stopped being a no-op there. The name is from when that button was CLR.
@@ -5852,7 +5852,7 @@ static void twatchRtcBegin() {
         s_rtcLoading = false;
         Serial.printf("[rtc] clock chip says %lu: %s\n", (unsigned long)t, ok ? "clock set from it" : "not believable");
     } else {
-        Serial.printf("[rtc] clock chip has no time (%s)\n", lost ? "backup ran out" : foreign ? "not set by SquachWatch" : "not answering");
+        Serial.printf("[rtc] clock chip has no time (%s)\n", lost ? "backup ran out" : foreign ? "not set by CyberApe" : "not answering");
     }
     Clock::onSet(rtcWrite);
     // A clock that already knew the time (kept by the ESP32 across a soft
@@ -6227,7 +6227,7 @@ static void printBootBanner() {
     // "v1.5.16-dirty" and a commit past a tag as "v1.5.16-3-g554330d", both
     // of which walk the border off the end of the line. Truncated here only;
     // the boot screen and the diary still show the version in full.
-    Serial.printf ("║  |   -   |     TALKING SASQUACH  .  %-13.13s║\n", FIRMWARE_VERSION);
+    Serial.printf ("║  |   -   |     TALKING CYBERAPE  .  %-13.13s║\n", FIRMWARE_VERSION);
     // Same %-34s trick as the version line above: the reason is variable
     // length ("interrupt watchdog" is the longest at eighteen characters)
     // and the right border has to stay put.
@@ -6489,7 +6489,7 @@ static void tab5RadioUpdatePrompt(bool forSensing = false) {
     if (!Tab5Radio::needsUpdate()) return;
     if (Tab5Radio::updateTries() >= 2) {
         Serial.println("[c6] radio update tried twice without a hello; not offering again (docs/TAB5.md)");
-        tab5RadioScreen("RADIO UPDATE", "The radio update did not take, twice.", "SquachWatch runs without WiFi and",
+        tab5RadioScreen("RADIO UPDATE", "The radio update did not take, twice.", "CyberApe runs without WiFi and",
                         "Bluetooth. See docs/TAB5.md for help.", nullptr, "OK", -1);
         tab5RadioWaitTap();
         return;
@@ -9047,7 +9047,7 @@ void loop() {
                 Serial.println("[keys] hotkey EXT");
                 Settings::toggleExtScreen();
                 Theme::showToast(Settings::extScreen() ? "EXT SCREEN ON" : "EXT SCREEN OFF",
-                                 Settings::extScreen() ? "Squachy is on the big one" : nullptr, Theme::CYAN);
+                                 Settings::extScreen() ? "Ape is on the big one" : nullptr, Theme::CYAN);
             }
         }
     }
@@ -9250,7 +9250,7 @@ void loop() {
         const int8_t c = g_consoleLoraSet;
         g_consoleLoraSet = -1;
         if (c == 0)      { enterLoraHome(); enterLoraSettings(true); Serial.println("[lora] LORA SETTINGS open"); }
-        else if (c == 1) { Settings::cycleLoraDetect(); Serial.printf("[lora] SQUACHWATCH DETECTIONS %s\n", Settings::loraDetectName()); }
+        else if (c == 1) { Settings::cycleLoraDetect(); Serial.printf("[lora] CYBERAPE DETECTIONS %s\n", Settings::loraDetectName()); }
         else if (c == 3) {
             uiLoraSettingsNextPreset();
             const int16_t i = Lora::meshPresetFind(Lora::Proto::MESHTASTIC, Settings::loraMtPreset());
@@ -9417,7 +9417,7 @@ void loop() {
         bool lost = false, foreign = false;
         const uint32_t t = rtcRead(&lost, &foreign);
         Serial.printf("[rtc] chip %lu, system %lu, %s\n", (unsigned long)t, (unsigned long)Clock::nowEpoch(),
-                      lost ? "LOST (backup ran out)" : foreign ? "not set by SquachWatch" : t ? (Clock::trusted() ? "clock trusted" : "clock not trusted") : "no time");
+                      lost ? "LOST (backup ran out)" : foreign ? "not set by CyberApe" : t ? (Clock::trusted() ? "clock trusted" : "clock not trusted") : "no time");
     }
     if (g_consolePmu) {
         g_consolePmu = false;
@@ -9950,7 +9950,7 @@ void loop() {
             frameExt.setCursor((320 - frameExt.textWidth(b)) / 2, 204); frameExt.print(b);
             frameExt.setTextSize(1);
             frameExt.setTextColor(Theme::WHITE, Theme::BG);
-            const char* c = "to bring Squachy back";
+            const char* c = "to bring Ape back";
             frameExt.setCursor((320 - frameExt.textWidth(c)) / 2, 224); frameExt.print(c);
             extPush();
 #if SQW_DEVTOOLS
@@ -10667,7 +10667,7 @@ void loop() {
                     // own MODE button takes the middle step.
                     if (Settings::boringMode()) {
                         Settings::toggleBoringMode();
-                        Theme::showToast("NORMAL MODE", "Squachy's back", Theme::CYAN);
+                        Theme::showToast("NORMAL MODE", "Ape's back", Theme::CYAN);
                     } else {
                         enterDesk();
                         if (state == AppState::DESK)
@@ -11519,7 +11519,7 @@ void loop() {
                         case SettingsRow::EXT_SCREEN:
                             Settings::toggleExtScreen();
                             Theme::showToast(Settings::extScreen() ? "EXT SCREEN ON" : "EXT SCREEN OFF",
-                                             Settings::extScreen() ? "Squachy is on the big one" : nullptr, Theme::CYAN);
+                                             Settings::extScreen() ? "Ape is on the big one" : nullptr, Theme::CYAN);
                             break;
                         case SettingsRow::PRIVACY:
                             Settings::togglePrivacyMode();
@@ -12151,7 +12151,7 @@ void loop() {
                         memset(pass, 0, sizeof pass);
                         uiSquadUpdateSent(r == MeshTalk::Send::OK, now);
                         if (r == MeshTalk::Send::NOT_READY)    Theme::showToast("CAN'T SEND", "Messages need a phrase first", Theme::AMBER);
-                        else if (r == MeshTalk::Send::TRANSMIT_OFF) Theme::showToast("CAN'T SEND", "Turn TRANSMIT on in SquachMesh", Theme::AMBER);
+                        else if (r == MeshTalk::Send::TRANSMIT_OFF) Theme::showToast("CAN'T SEND", "Turn TRANSMIT on in ApeMesh", Theme::AMBER);
                         else if (r != MeshTalk::Send::OK)      Theme::showToast("CAN'T SEND", "WiFi password too long to share", Theme::AMBER);
                         break;
                     }
@@ -12183,7 +12183,7 @@ void loop() {
                     case InviteHit::ACCEPT: {
                         const MeshTalk::Send r = MeshTalk::inviteAccept(now);
                         if (r == MeshTalk::Send::TRANSMIT_OFF) {
-                            Theme::showToast("CAN'T ANSWER", "Turn TRANSMIT on in SquachMesh", Theme::AMBER);
+                            Theme::showToast("CAN'T ANSWER", "Turn TRANSMIT on in ApeMesh", Theme::AMBER);
                             MeshTalk::inviteCancel();
                             enterClear();
                         }
@@ -12229,8 +12229,8 @@ void loop() {
                         if (!mac) break;
                         const MeshTalk::Send r = MeshTalk::inviteStart(mac, uiSquadSelectedName(), now);
                         if (r == MeshTalk::Send::OK)            enterInvite();
-                        else if (r == MeshTalk::Send::NOT_READY) Theme::showToast("NO PHRASE TO SHARE", "Set one under SQUACHMESH first", Theme::AMBER);
-                        else if (r == MeshTalk::Send::TRANSMIT_OFF) Theme::showToast("CAN'T SEND", "Turn TRANSMIT on in SquachMesh", Theme::AMBER);
+                        else if (r == MeshTalk::Send::NOT_READY) Theme::showToast("NO PHRASE TO SHARE", "Set one under APEMESH first", Theme::AMBER);
+                        else if (r == MeshTalk::Send::TRANSMIT_OFF) Theme::showToast("CAN'T SEND", "Turn TRANSMIT on in ApeMesh", Theme::AMBER);
                         else                                     Theme::showToast("CAN'T START", "Try again in a moment", Theme::AMBER);
                         break;
                     }
@@ -12843,7 +12843,7 @@ void loop() {
                     lastTouch = now;
                     if (!Settings::boringMode()) Settings::toggleBoringMode();
                     enterClear();
-                    Theme::showToast("TERMINAL MODE", "MODE again for Squachy", Theme::GREEN);
+                    Theme::showToast("TERMINAL MODE", "MODE again for Ape", Theme::GREEN);
                 } else if (uiDeskHitSettings(tp.x, tp.y, tft.width(), tft.height())) {
                     // The desk's own page in Settings, and back to the desk on
                     // the way out. (The title bar's icon opens the main list.)

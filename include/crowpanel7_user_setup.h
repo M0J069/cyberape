@@ -12,7 +12,7 @@
 // It exists only to satisfy USER_SETUP_LOADED and to pick a processor header.
 #pragma once
 
-#define USER_SETUP_INFO "SquachWatch / CrowPanel 7 / RGB parallel via esp_lcd"
+#define USER_SETUP_INFO "CyberApe / CrowPanel 7 / RGB parallel via esp_lcd"
 
 // A driver has to be named for the library to compile; nothing is sent to it.
 #define ST7789_DRIVER

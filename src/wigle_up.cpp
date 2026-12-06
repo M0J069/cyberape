@@ -212,7 +212,7 @@ bool sendJob() {
     char head[400];
     const int headN = snprintf(head, sizeof head,
         "POST /api/v2/file/upload HTTP/1.1\r\nHost: %s\r\nAuthorization: Basic %s\r\nAccept: application/json\r\n"
-        "User-Agent: SquachWatch/%s\r\nContent-Type: multipart/form-data; boundary=%s\r\nContent-Length: %lu\r\nConnection: close\r\n\r\n",
+        "User-Agent: CyberApe/%s\r\nContent-Type: multipart/form-data; boundary=%s\r\nContent-Length: %lu\r\nConnection: close\r\n\r\n",
         HOST, s_key, FIRMWARE_VERSION, BOUNDARY, (unsigned long)(preN + s_jobLen + postN));
     if (!writeAll(c, (const uint8_t*)head, headN) || !writeAll(c, (const uint8_t*)pre, preN)) { fail("WIGLE HUNG UP"); c.stop(); return false; }
     uint8_t buf[CHUNK];
@@ -493,7 +493,7 @@ void tick(uint32_t nowMs, bool autoOk) {
             char h[512];
             const size_t hb = headerBytes(h, sizeof h);
             time_t t = (time_t)Clock::nowEpoch(); struct tm tm; gmtime_r(&t, &tm);
-            snprintf(s_jobName, sizeof s_jobName, "squachwatch-%04d%02d%02d-%02d%02d%02d-%u.csv",
+            snprintf(s_jobName, sizeof s_jobName, "cyberape-%04d%02d%02d-%02d%02d%02d-%u.csv",
                      tm.tm_year + 1900, tm.tm_mon + 1, tm.tm_mday, tm.tm_hour, tm.tm_min, tm.tm_sec, (unsigned)(s_jobNo + 1));
             s_jobLen = (uint32_t)hb + s_countBytes; s_jobSent = 0; s_fed = 0;
             s_jobRows = s_countRows;

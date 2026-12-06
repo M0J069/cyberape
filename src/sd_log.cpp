@@ -305,7 +305,7 @@ void SdLog::wipe() {
         // match the basename either way.
         const char* base = nm;
         for (const char* p = nm; *p; p++) if (*p == '/') base = p + 1;
-        if (strncmp(base, "squachwatch-", 12) == 0) {
+        if (strncmp(base, "cyberape-", 12) == 0) {
             snprintf(victims[n], sizeof victims[n], "/%s", base);
             n++;
         }

@@ -9,7 +9,7 @@
 // helper chip (see waveshare_c5_board.h), so TFT_RST is -1 and TFT_BL is left
 // undefined, and main.cpp resets the panel and drives the backlight through
 // the helper.
-#define USER_SETUP_INFO "SquachWatch-CYD / Waveshare ESP32-C5-Touch-LCD-2.8 / ST7789"
+#define USER_SETUP_INFO "CyberApe-CYD / Waveshare ESP32-C5-Touch-LCD-2.8 / ST7789"
 
 #define ST7789_DRIVER
 #define TFT_WIDTH   240

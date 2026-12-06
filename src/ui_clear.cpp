@@ -5384,7 +5384,7 @@ void uiClearTick(TFT_eSPI& t, uint32_t now, const DetectionEngine& eng, bool adv
     Theme::drawBackgroundOverlay(t, now);
 
     // Title bar at the top
-    if (DrawBand::has(0, titleBottom) && !s_fob) Theme::drawTitleBar(t, ">> SQUACHWATCH <<  SCANNING");
+    if (DrawBand::has(0, titleBottom) && !s_fob) Theme::drawTitleBar(t, ">> CYBERAPE <<  SCANNING");
 
     // The watch/hunt indicator, in the title bar's empty middle. AFTER the bar
     // itself, which repaints that whole band -- see drawWatchPill()'s comment
@@ -5767,7 +5767,7 @@ void uiClearTick(TFT_eSPI& t, uint32_t now, const DetectionEngine& eng, bool adv
         int y = top;
         t.setTextFont(1); t.setTextSize(1); t.setTextWrap(false);
         t.setTextColor(Theme::AMBER, Theme::BG);
-        t.setCursor(6, y); t.print("SQUACHY IS ON THE BIG SCREEN"); y += 13;
+        t.setCursor(6, y); t.print("APE IS ON THE BIG SCREEN"); y += 13;
         char line[48];
         snprintf(line, sizeof line, "Seen this boot: %u   In the log: %u",
                  (unsigned)s_hitsThisBoot, (unsigned)eng.logCount());

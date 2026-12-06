@@ -13,32 +13,32 @@ int main() {
 
     suite("The long name: typed, else the nickname, else SQUACHY");
     {
-        ck("nothing typed, default nickname", !strcmp(MyName::longName("", "SQUACHY"), "SQUACHY"));
+        ck("nothing typed, default nickname", !strcmp(MyName::longName("", "APE"), "APE"));
         ck("nothing typed, a named Squachy", !strcmp(MyName::longName("", "BIGFOOT"), "BIGFOOT"));
         ck("a typed name wins", !strcmp(MyName::longName("RIDGE RUNNER", "BIGFOOT"), "RIDGE RUNNER"));
         ck("spaces only count as nothing typed", !strcmp(MyName::longName("   ", "BIGFOOT"), "BIGFOOT"));
-        ck("null everywhere is SQUACHY", !strcmp(MyName::longName(nullptr, nullptr), "SQUACHY"));
-        ck("an empty nickname is SQUACHY", !strcmp(MyName::longName("", ""), "SQUACHY"));
+        ck("null everywhere is APE", !strcmp(MyName::longName(nullptr, nullptr), "APE"));
+        ck("an empty nickname is APE", !strcmp(MyName::longName("", ""), "APE"));
     }
 
     suite("The short name: the rule announceIfDue always used");
     {
-        MyName::shortName("", "SQUACHY", s, sizeof s);
-        ck("SQUACHY goes as SQWT", !strcmp(s, "SQWT"));
+        MyName::shortName("", "APE", s, sizeof s);
+        ck("APE goes as CAPE", !strcmp(s, "CAPE"));
         MyName::shortName(nullptr, "BIGFOOT", s, sizeof s);
         ck("any other name: its first four", !strcmp(s, "BIGF"));
         MyName::shortName("", "YO", s, sizeof s);
         ck("a short name is kept whole", !strcmp(s, "YO"));
         MyName::shortName("", "ABC DEF", s, sizeof s);
         ck("a cut that ends on a space drops it", !strcmp(s, "ABC"));
-        MyName::shortName("YETI", "SQUACHY", s, sizeof s);
+        MyName::shortName("YETI", "APE", s, sizeof s);
         ck("a typed short name wins over SQWT", !strcmp(s, "YETI"));
         MyName::shortName("SASQUATCH", "BIGFOOT", s, sizeof s);
         ck("a typed short name is cut to four", !strcmp(s, "SASQ"));
         MyName::shortName("  ", "BIGFOOT", s, sizeof s);
         ck("spaces only is nothing typed", !strcmp(s, "BIGF"));
         MyName::shortName("", nullptr, s, sizeof s);
-        ck("no long name at all is SQWT", !strcmp(s, "SQWT"));
+        ck("no long name at all is SQWT", !strcmp(s, "CAPE"));
         char tiny[3];
         MyName::shortName("", "BIGFOOT", tiny, sizeof tiny);
         ck("a small buffer is never overrun", !strcmp(tiny, "BI"));

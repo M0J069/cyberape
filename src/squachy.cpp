@@ -190,13 +190,13 @@ static ReactPose curReactPose();       // below, once s_reactType is declared
 
 // ---- Line banks (string literals live in flash, not RAM) ----
 static const char* IDLE_LINES[] = {
-    "Stay squachy out there.",
+    "Stay sharp out there.",
     "Been in these walls for years.",
     "Don't be a skid. Learn the craft.",
     "This WiFi is giving me ideas.",
     "I'm everywhere and nowhere.",
     "They built cameras. I built better hiding spots.",
-    "Big feet, bigger opsec.",
+    "Big fists, bigger opsec.",
     "Too quiet. I love it.",
     "Snacks fuel good opsec. Pack extra.",
     "This screen's my new hideout.",
@@ -204,10 +204,10 @@ static const char* IDLE_LINES[] = {
     "Locks keep out the polite. I'm not polite.",
     "The best hack teaches someone.",
     "I contain multitudes and RF signals.",
-    "Every good cryptid needs a hobby.",
+    "Every good astronaut needs a hobby.",
     "This counts as cardio. Fight me.",
     "Cryptid by night, operator by day.",
-    "Nobody suspects the Sasquach.",
+    "Nobody suspects the CyberApe.",
 };
 
 static const char* ENCOURAGE_LINES[] = {
@@ -335,7 +335,7 @@ static const char* PERSISTENT_LINES[] = {
 };
 
 static const char* BOOT_LINES[] = {
-    "SquachWatch online. Let's find something.",
+    "CyberApe online. Let's find something.",
     "Booted. Don't just stare at your phone.",
 };
 
@@ -345,8 +345,8 @@ static const char* BOOT_LINES[] = {
 // rest of these banks use, since this is the one place Squachy needs
 // to actually explain something instead of just cracking a joke.
 static const char* const ONBOARD_LINES[] = {
-    "Hey! First boot -- I'm Squachy. Two minutes, then I'll let you go.",
-    "SquachWatch listens for surveillance nearby -- cameras, plate readers, trackers like AirTags.",
+    "Hey! First boot -- I'm Ape. Two minutes, then I'll let you go.",
+    "I sniff out surveillance and attacks -- cameras, trackers, WiFi floods, Bluetooth spam.",
     "No magic. Just WiFi and Bluetooth, matching known hardware as it passes by.",
     "All zeroes down there means nothing's around. It flips to a big flashing ALERT the second something matches.",
 #if defined(STICKS3)
@@ -370,7 +370,7 @@ static const char* const ONBOARD_LINES[] = {
 #else
     "Tap me for a pet, hold me for a beat longer, or stroke me. Hold then drag to carry me.",
 #endif
-    "That's everything. Stay squachy.",
+    "That's everything. Stay sharp.",
 };
 static const uint8_t  ONBOARD_N        = sizeof(ONBOARD_LINES) / sizeof(ONBOARD_LINES[0]);
 static const uint32_t ONBOARD_STEP_MS  = 11000; // auto-advances if nobody taps
@@ -381,7 +381,7 @@ static const char* LOG_OPEN_LINES[] = {
 };
 
 static const char* LOG_CLEAR_LINES[] = {
-    "Log wiped. Fresh start, cryptid style.",
+    "Log wiped. Fresh start, ape style.",
 };
 // Counted rather than hard-coded at the call site. pick() indexes with
 // random(0, n), so a literal that outlives an edit to the list above walks
@@ -399,7 +399,7 @@ static const char* ROTATE_LINES[] = {
 static const char* PET_LINES[] = {
     "Ooh, right there.",
     "Personal space? Never heard of it.",
-    "Petting a cryptid. Bold move.",
+    "Petting a silverback. Bold move.",
     "This is why they never get good photos of me.",
     "Okay, ONE more. Don't tell the others.",
     "You'd pet Bigfoot too. Don't lie.",
@@ -493,7 +493,7 @@ static const char* const NOIR_LINES[] = {
     "It was a quiet night. Too quiet. Then it stayed quiet. I made a sandwich.",
     "Somewhere out there a Flock cam is thinking about you. I'm thinking about lunch.",
     "Holy jumping junction boxes, that's a lot of Bluetooth for a Tuesday.",
-    "I don't have a badge. I have feet. Big ones. It's basically the same.",
+    "I don't have a badge. I have fists. Big ones. It's basically the same.",
     "Note to self: the smart fridge is not a suspect. Yet.",
     "Crime never sleeps. Neither do I. Neither does the doorbell. We're all very tired.",
     "Suffering succotash of the airwaves, a printer just asked to be my friend.",
@@ -1106,7 +1106,7 @@ static const char* const TICKLE_FEET_LINES[] = {
 static const char* const THROW_LINES[] = {
     "WHEEEEEE!",
     "Not like THIS!",
-    "I'm a cryptid, not a frisbee!",
+    "I'm an astronaut, not a frisbee!",
     "Tell my fans I-",
     "I CAN SEE MY CAVE FROM HERE!",
 };
@@ -1116,7 +1116,7 @@ static const char* const LAND_LINES[] = {
     "I meant to do that.",
 };
 static const char* const DIZZY_LINES[] = {
-    "Which way is the forest?",
+    "Which way is the launch pad?",
     "I can hear colours.",
     "Do that again. No. Wait. Don't.",
     "I have seen the backlight. From the inside.",
@@ -1129,7 +1129,7 @@ static const char* const FLICK_LINES[] = {
 };
 
 static const char* const DUCK_LINES[] = {
-    "Damn toaster nearly got me!",
+    "Damn asteroid nearly got me!",
     "That one had my name on it.",
     "Watch where you're flying!",
     "Who keeps launching those things?",
@@ -1143,8 +1143,8 @@ static const char* const JUGGLE_LINES[] = {
 };
 
 static const char* const NICKNAMES[] = {
-    "SQUACHY", "BIGSY", "FOOTS", "STOMPER", "SHADOW",
-    "TRACKER", "CHONK", "WOODS", "YETI", "SASSY",
+    "APE", "SILVERBACK", "ROCKET", "MAJOR", "COMMANDER",
+    "ORBIT", "CHONK", "NEBULA", "BOOSTER", "COSMO",
 };
 static const uint8_t NICKNAMES_N = sizeof(NICKNAMES) / sizeof(NICKNAMES[0]);
 
@@ -1190,8 +1190,8 @@ struct OutfitDef { const char* name; uint32_t threshold; };
 // all, so no reachable total should ever satisfy it.
 static const uint32_t OUTFIT_BY_EVENT = 0xFFFFFFFFu;
 // Names are what the settings row and the outfit screen print, so they are
-// kept short: "TANOOKI SQUACH" and "CAPTAIN SQUACH" were fourteen characters
-// and ran off the end of the OUTFIT row. Dropping the redundant "SQUACH"
+// kept short: "TANOOKI APE" and "CAPTAIN APE" were fourteen characters
+// and ran off the end of the OUTFIT row. Dropping the redundant "APE"
 // takes the longest name from fourteen down to eleven, and every one of
 // them is already displayed next to a picture of him.
 static const OutfitDef OUTFITS[] = {
@@ -1244,7 +1244,7 @@ static_assert(OUTFITS_N == (uint8_t)OutfitId::COUNT, "OUTFITS must match OutfitI
 // The mesh clamps a visitor's outfit index to what this build can draw. If
 // a new outfit lands here without that count moving, the newest outfit
 // wraps to NONE on every visit -- which is how the shark suit went missing.
-static_assert(SquachMesh::OUTFIT_N == (uint8_t)OutfitId::COUNT, "SquachMesh::OUTFIT_N must match OutfitId::COUNT");
+static_assert(SquachMesh::OUTFIT_N == (uint8_t)OutfitId::COUNT, "ApeMesh::OUTFIT_N must match OutfitId::COUNT");
 #endif
 
 // Was a prefix count -- "how many from the front of the list qualify" --
@@ -2738,7 +2738,7 @@ static const char* const FRIDAY_LINES[] = {
 };
 static const char* const WEEKEND_LINES[] = {
     "Weekend. The neighborhood's phones are all home.",
-    "Saturday scanning. A cryptid's day off is a day scanning something else.",
+    "Saturday scanning. An ape's day off is a day scanning something else.",
     "Weekend. Nothing to catch but the lawnmower's Bluetooth.",
 };
 
@@ -8140,11 +8140,11 @@ void drawWaving(TFT_eSPI& t, int cx, int baseY, uint32_t now, float scale, const
     // Fixed above his (pre-bob, pre-wander) head, same as tick()'s
     // bubble row — it shouldn't bounce or chase him around. Pulled up
     // further than tick()'s gap (18px) specifically so it sits right
-    // under the "TALKING SASQUACH" subtitle above, in the extra room
+    // under the "TALKING CYBERAPE" subtitle above, in the extra room
     // this bigger boot-splash scale leaves between his head and the
     // subtitle.
     // bubbleGap defaults to 34, which is the BOOT SPLASH's number -- it was
-    // chosen to tuck under the "TALKING SASQUACH" subtitle in the room that
+    // chosen to tuck under the "TALKING CYBERAPE" subtitle in the room that
     // screen leaves above his head.
     //
     // On CLEAR with a visitor, 34 put his bubble at the very top of the

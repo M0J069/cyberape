@@ -407,7 +407,7 @@ void tileRow(TFT_eSPI& t, uint32_t now) {
 }
 
 void stripRain(TFT_eSPI& t, uint32_t now, int x0, int y0, int w, int h, int score, int rate, bool surge, const char* word) {
-    static const char GLYPHS[] = "01ABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$%^&*<>{}[]/|+=~SASQUACH";
+    static const char GLYPHS[] = "01ABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$%^&*<>{}[]/|+=~CYBERAPE";
     const int GLN = sizeof(GLYPHS) - 1, cw = 7, ch = 9;
     const int cols = w / cw, rows = h / ch;
     const float speed = 0.004f + score / 9000.0f;

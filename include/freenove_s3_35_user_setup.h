@@ -12,7 +12,7 @@
 // Pulled in via -include in platformio.ini's [env:freenove-s3-35].
 #pragma once
 
-#define USER_SETUP_INFO "SquachWatch-CYD / Freenove ESP32-S3 3.5 inch / ST77922 over QSPI"
+#define USER_SETUP_INFO "CyberApe-CYD / Freenove ESP32-S3 3.5 inch / ST77922 over QSPI"
 
 // A driver has to be named for the library to compile; nothing is sent to it.
 #define ST7789_DRIVER

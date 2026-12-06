@@ -18,7 +18,7 @@
 // FREENOVE_S3 plus FREENOVE_S3_40 for what the panel's size changes.
 #pragma once
 
-#define USER_SETUP_INFO    "SquachWatch-CYD / Freenove ESP32-S3 4.0 inch / ST7796"
+#define USER_SETUP_INFO    "CyberApe-CYD / Freenove ESP32-S3 4.0 inch / ST7796"
 
 #define ST7796_DRIVER
 #define TFT_WIDTH   320

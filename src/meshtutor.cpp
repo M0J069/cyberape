@@ -25,7 +25,7 @@ SquachMesh::Peer s_demo = { 0, 12, 1, true, "DEMO" };
 const char* body(Step s) {
     switch (s) {
         case Step::VISIT:
-            return "When another SquachWatch is near, its Squachy comes to visit. "
+            return "When another CyberApe is near, its Ape comes to visit. "
                    "This one is a demo: nothing you do here goes on the air.";
         case Step::TAP_ICON:
             return "To send a message, tap the speech bubble beside your visitor.";
@@ -35,11 +35,11 @@ const char* body(Step s) {
             return "It asks first, so a wrong tap costs nothing. Check the line, then press SEND.";
         case Step::REPLY:
             return "It answered. A message from a person is red and carries their name. "
-                   "The other chat is just the two Squachys.";
+                   "The other chat is just the two Apes.";
         case Step::PHRASE:
             return "Only boards that share a five-word phrase can read each other. One of you "
                    "ROLLs a phrase and reads it out; the other ENTERs the same words. "
-                   "SQUACHMESH > PHRASE.";
+                   "APEMESH > PHRASE.";
         case Step::PRIVACY:
             return "Messages are encrypted, but anyone scanning can see that you sent one. "
                    "Reading needs DETECT; sending needs TRANSMIT.";

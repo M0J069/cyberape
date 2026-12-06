@@ -13,7 +13,7 @@
 // Hardware map per Waveshare's ESP32-C5-Touch-LCD-3.5 docs and on-device bring-up.
 #pragma once
 
-#define USER_SETUP_INFO    "SquachWatch-CYD / Waveshare C5 3.5 / ST7796 / FT6336"
+#define USER_SETUP_INFO    "CyberApe-CYD / Waveshare C5 3.5 / ST7796 / FT6336"
 #define ST7796_DRIVER
 
 // Portrait native (320 wide x 480 tall glass); rotated to landscape at runtime

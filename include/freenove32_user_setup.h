@@ -19,7 +19,7 @@
 // capacitive chip at boot. Resistive.
 #pragma once
 
-#define USER_SETUP_INFO    "SquachWatch-CYD / Freenove 3.2 inch resistive / ST7789"
+#define USER_SETUP_INFO    "CyberApe-CYD / Freenove 3.2 inch resistive / ST7789"
 
 #define ST7789_DRIVER
 #define TFT_WIDTH   240
