@@ -44,4 +44,4 @@ CyberApe is built on SquachWatch-CYD, the open-source surveillance detector by
 skizzophrenic and contributors:
 https://github.com/skizzophrenic/SquachWatch-CYD
 CyberApe firmware is free software under the GNU GPL v3. The full source code
-is here: [CYBERAPE GITHUB LINK]
+is here: https://github.com/M0J069/cyberape
